@@ -514,4 +514,6 @@ function relatedProducts(id, limit = 4) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { KRIZA_PRODUCTS, getProduct, getProductsByCategory, formatPrice, relatedProducts };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { KRIZA_PRODUCTS, getProduct, getProductsByCategory, formatPrice, relatedProducts };
+}
