@@ -1,0 +1,123 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign products_to_show = section.settings.products_to_show
+-%}
+
+<section class="kriza-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="kriza-sec-intro kriza-reveal">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <span class="kriza-vlabel">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.subheading != blank -%}
+        <p class="kriza-sec-intro__text">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--2-col-tablet grid--2-col kriza-reveal" role="list">
+      {%- if collection != blank -%}
+        {%- for product in collection.products limit: products_to_show -%}
+          <li class="grid__item">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: section.settings.image_ratio,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_vendor: false,
+              show_rating: section.settings.show_rating
+            %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..products_to_show) -%}
+          <li class="grid__item">{% render 'card-product', show_vendor: false, media_aspect_ratio: section.settings.image_ratio %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+
+    {%- if section.settings.show_view_all and collection != blank -%}
+      <div class="kriza-center-cta kriza-reveal">
+        <a href="{{ collection.url }}" class="kriza-btn kriza-btn--line">
+          View All Pieces
+          <span class="kriza-btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "Most Loved" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "Best <em>sellers</em>" },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Description",
+      "default": "The pieces our customers reach for again and again — and gift the most."
+    },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "Columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        { "value": "adapt", "label": "Adapt" },
+        { "value": "portrait", "label": "Portrait" },
+        { "value": "square", "label": "Square" }
+      ],
+      "default": "portrait",
+      "label": "Image ratio"
+    },
+    { "type": "checkbox", "id": "show_secondary_image", "default": true, "label": "Show second image on hover" },
+    { "type": "checkbox", "id": "show_rating", "default": false, "label": "Show product rating" },
+    { "type": "checkbox", "id": "show_view_all", "default": true, "label": "Show View all button" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding top", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding bottom", "default": 64 }
+  ],
+  "presets": [{ "name": "Product grid" }]
+}
+{% endschema %}

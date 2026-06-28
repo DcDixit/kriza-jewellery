@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All | Kriza</title>
+<meta name="description" content="Browse Kriza's handcrafted imitation jewellery, earrings, necklace sets, bangles, rings &amp; anklets. COD across India.">
+<link rel="stylesheet" href="assets/kriza-common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6B1F2A;--rose:#B98B73;--ivory:#FAF6F0;--blush:#E8D5C4;--charcoal:#2B2521;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1240px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--charcoal);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.btn{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:15px 34px;border:1px solid var(--maroon);background:var(--maroon);color:var(--ivory);cursor:pointer;transition:all .25s;border-radius:2px}
+.btn:hover{background:transparent;color:var(--maroon)}
+.btn-ghost{background:transparent;color:var(--maroon)}
+.btn-ghost:hover{background:var(--maroon);color:var(--ivory)}
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--maroon)}
+.logo span{font-size:11px;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rose);display:block;line-height:1;margin-top:-2px;font-weight:400}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--maroon);transition:width .25s}
+.nav-links a:hover::after,.nav-links a.on::after{width:100%}
+.nav-icons{display:flex;gap:22px;align-items:center}
+.nav-icons svg{width:21px;height:21px;stroke:var(--charcoal);stroke-width:1.4;fill:none;cursor:pointer;transition:stroke .2s}
+.nav-icons a:hover svg{stroke:var(--maroon)}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-8px;background:var(--maroon);color:var(--ivory);font-size:10px;font-weight:600;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:1.5px;background:var(--charcoal)}
+/* PAGE BANNER */
+.page-head{text-align:center;padding:54px 0 36px}
+.page-head .crumb{font-size:12.5px;color:#8a7d73;margin-bottom:14px}
+.page-head .crumb a:hover{color:var(--maroon)}
+.page-head h1{font-size:clamp(34px,5vw,52px)}
+.page-head p{color:#7a6f66;margin-top:10px;font-size:15px}
+/* SHOP LAYOUT */
+.shop{display:grid;grid-template-columns:248px 1fr;gap:44px;padding:8px 0 80px}
+.filters h3{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:26px 0 14px;color:var(--charcoal)}
+.filters .fgroup{border-bottom:1px solid var(--blush);padding-bottom:20px}
+.filters label{display:flex;align-items:center;gap:10px;font-size:14px;color:#5c5249;padding:6px 0;cursor:pointer}
+.filters input[type=checkbox]{appearance:none;width:16px;height:16px;border:1px solid var(--rose);border-radius:2px;cursor:pointer;position:relative;flex-shrink:0}
+.filters input[type=checkbox]:checked{background:var(--maroon);border-color:var(--maroon)}
+.filters input[type=checkbox]:checked::after{content:'✓';position:absolute;color:#fff;font-size:11px;left:2.5px;top:-1px}
+.price-range{margin-top:6px}
+.price-range input{width:100%;accent-color:var(--maroon)}
+.price-vals{display:flex;justify-content:space-between;font-size:13px;color:#5c5249;margin-top:8px}
+.shop-main .toolbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--blush);margin-bottom:28px}
+.toolbar .count{font-size:13.5px;color:#8a7d73}
+.toolbar select{font-family:var(--sans);font-size:13px;padding:9px 14px;border:1px solid var(--blush);background:#fff;border-radius:2px;color:var(--charcoal);cursor:pointer;outline:none}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--blush);border-radius:20px;padding:6px 14px;font-size:12.5px;color:#5c5249}
+.chip b{cursor:pointer;color:var(--maroon)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pcard{cursor:pointer;transition:transform .25s}
+.pcard:hover{transform:translateY(-5px)}
+.pcard .img{aspect-ratio:1;border-radius:3px;background:linear-gradient(145deg,var(--blush),#f3e7da);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px}
+.pcard .img svg{width:54px;height:54px;stroke:var(--rose);stroke-width:1;fill:none;opacity:.6}
+.pcard .img .tag{position:absolute;top:10px;left:10px;background:var(--maroon);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px}
+.pcard .img .wish{position:absolute;top:10px;right:10px;width:32px;height:32px;background:rgba(250,246,240,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.pcard:hover .img .wish{opacity:1}
+.pcard .img .wish svg{width:16px;height:16px;stroke:var(--maroon);opacity:1}
+.pcard:hover .img{box-shadow:0 12px 28px -14px rgba(107,31,42,.4)}
+.pcard h4{font-family:var(--sans);font-size:14px;font-weight:500}
+.pcard .price{margin-top:5px;font-size:14px}
+.pcard .price b{font-weight:600;color:var(--maroon)}
+.pcard .price s{color:#a99c92;font-weight:300;margin-left:6px;font-size:13px}
+.pagination{display:flex;justify-content:center;gap:8px;margin-top:50px}
+.pagination a{width:40px;height:40px;border:1px solid var(--blush);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.pagination a:hover,.pagination a.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.filter-toggle{display:none}
+/* FOOTER */
+footer{background:var(--charcoal);color:#cdc3ba}
+.foot-main{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
+.foot-main .logo{color:var(--ivory)}
+.foot-col h5{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);margin-bottom:18px;font-weight:600}
+.foot-col a{display:block;font-size:14px;margin-bottom:11px;color:#a99e95;transition:color .2s}
+.foot-col a:hover{color:var(--blush)}
+.foot-about p{font-size:14px;color:#a99e95;margin:14px 0 0;max-width:280px}
+.foot-bottom{border-top:1px solid rgba(205,195,186,.16);padding:22px 0;text-align:center;font-size:12.5px;color:#8a7f76}
+@media(max-width:920px){.prod-grid{grid-template-columns:repeat(2,1fr)}.foot-main{grid-template-columns:1fr 1fr;gap:34px}}
+@media(max-width:760px){
+ .shop{grid-template-columns:1fr;gap:0}
+ .filters{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--ivory);z-index:200;padding:24px;transform:translateX(-100%);transition:transform .3s;overflow-y:auto;box-shadow:4px 0 24px -12px rgba(0,0,0,.3)}
+ .filters.open{transform:translateX(0)}
+ .filter-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:9px 16px;border:1px solid var(--maroon);color:var(--maroon);border-radius:2px;background:none;cursor:pointer}
+ .filter-toggle svg{width:16px;height:16px;stroke:var(--maroon);stroke-width:1.6;fill:none}
+}
+@media(max-width:640px){.nav-links{display:none}.burger{display:flex}.prod-grid{grid-template-columns:1fr 1fr}.foot-main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="eyebrow">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links"><li><a href="kriza-home.html">Home</a></li><li><a href="kriza-shop.html" class="on">Shop</a></li><li><a href="kriza-about.html">About</a></li><li><a href="kriza-contact.html">Contact</a></li></ul>
+</nav>
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza-home.html">Home</a></li>
+ <li><a href="kriza-shop.html" class="on">Shop</a></li>
+ <li><a href="kriza-home.html#collections">Collections</a></li>
+ <li><a href="kriza-about.html">About</a></li>
+ <li><a href="kriza-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons">
+ <a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></a>
+ <a><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.6 9 1.8 5.5 5 5.2c2-.2 3.4 1 4 2.3.6-1.3 2-2.5 4-2.3 3.2.3 4.4 3.8 3 6.6C19.5 16.4 12 21 12 21z"/></svg></a>
+ <a class="cart-ic" href="kriza-cart.html"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a>
+ </div>
+ </div>
+</header>
+
+<div class="wrap" id="main">
+ <div class="page-head">
+ <div class="crumb"><a href="kriza-home.html">Home</a> / Shop All</div>
+ <h1>Shop All Jewellery</h1>
+ <p>Handcrafted pieces for festivals, weddings, and everyday grace.</p>
+ </div>
+
+ <div class="shop">
+ <!-- FILTERS -->
+ <aside class="filters" id="filters">
+ <div class="fgroup">
+ <h3 style="margin-top:0">Category</h3>
+ <label><input type="checkbox" checked>Earrings</label>
+ <label><input type="checkbox">Necklace Sets</label>
+ <label><input type="checkbox">Bangles &amp; Bracelets</label>
+ <label><input type="checkbox">Rings</label>
+ <label><input type="checkbox">Anklets</label>
+ <label><input type="checkbox">German Silver (Imitation)</label>
+ <label><input type="checkbox">Traditional &amp; Oxidized</label>
+ </div>
+ <div class="fgroup">
+ <h3>Material</h3>
+ <label><input type="checkbox">Gold-plated</label>
+ <label><input type="checkbox">Oxidized Silver</label>
+ <label><input type="checkbox">Kundan</label>
+ <label><input type="checkbox">Pearl</label>
+ <label><input type="checkbox">Meenakari</label>
+ </div>
+ <div class="fgroup">
+ <h3>Occasion</h3>
+ <label><input type="checkbox">Bridal</label>
+ <label><input type="checkbox">Festival</label>
+ <label><input type="checkbox">Everyday</label>
+ </div>
+ <div class="fgroup" style="border-bottom:none">
+ <h3>Price</h3>
+ <div class="price-range">
+ <input type="range" min="299" max="2999" value="1500" id="priceR">
+ <div class="price-vals"><span>₹299</span><span id="priceMax">₹1,500</span></div>
+ </div>
+ </div>
+ </aside>
+
+ <!-- MAIN -->
+ <div class="shop-main">
+ <div class="toolbar">
+ <button class="filter-toggle" id="ftOpen"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>Filters</button>
+ <span class="count">Showing 12 of 48 pieces</span>
+ <select>
+ <option>Sort: Featured</option>
+ <option>Price: Low to High</option>
+ <option>Price: High to Low</option>
+ <option>Newest First</option>
+ <option>Best Selling</option>
+ </select>
+ </div>
+ <div class="chips">
+ <span class="chip">Earrings <b>×</b></span>
+ <span class="chip">Under ₹1,500 <b>×</b></span>
+ <span class="chip" style="border-style:dashed;cursor:pointer;color:var(--maroon)">Clear all</span>
+ </div>
+ <div class="prod-grid" id="grid"></div>
+ <div class="pagination">
+ <a>‹</a><a class="on">1</a><a>2</a><a>3</a><a>4</a><a>›</a>
+ </div>
+ </div>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap">
+ <div class="foot-main">
+ <div class="foot-about">
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <p>Handcrafted &amp; imitation jewellery, made to be lived in, from festival mornings to ordinary Tuesdays.</p>
+ </div>
+ <div class="foot-col"><h5>Shop</h5><a href="kriza-shop.html">Earrings</a><a href="kriza-shop.html">Necklace Sets</a><a href="kriza-shop.html">Bangles</a><a href="kriza-shop.html">New Arrivals</a><a href="kriza-shop.html">German Silver (Imitation)</a></div>
+ <div class="foot-col"><h5>Help</h5><a href="kriza-contact.html">Shipping &amp; Delivery</a><a href="kriza-contact.html">Returns &amp; Refunds</a><a href="kriza-contact.html">Track Order</a><a href="kriza-contact.html">FAQs</a></div>
+ <div class="foot-col"><h5>Company</h5><a href="kriza-about.html">About Us</a><a href="kriza-about.html">Our Story</a><a href="kriza-contact.html">Contact</a><a href="kriza-contact.html">Privacy Policy</a></div>
+ </div>
+ <div class="foot-bottom">© 2026 Kriza Handmade &amp; Imitation Jewellery · Made with care in Ahmedabad, India</div>
+ </div>
+</footer>
+
+<script src="assets/kriza-common.js"></script>
+<script>
+const imgs=[KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4,KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4,KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4];
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.6 9 1.8 5.5 5 5.2c2-.2 3.4 1 4 2.3.6-1.3 2-2.5 4-2.3 3.2.3 4.4 3.8 3 6.6C19.5 16.4 12 21 12 21z"/></svg>';
+const items=[
+['Meenakari Jhumka Earrings','₹899','₹1,299','Bestseller'],['Kundan Choker Set','₹1,799','₹2,499',''],
+['Oxidized Silver Bangles','₹649','₹949','Bestseller'],['Pearl Drop Necklace','₹1,199','₹1,699',''],
+['Rose Gold Stud Set','₹549','₹799','New'],['Temple Coin Necklace','₹1,499','','New'],
+['Adjustable Floral Ring','₹399','₹599',''],['Beaded Silver Anklet','₹499','₹749','New'],
+['Antique Gold Jhumka','₹999','₹1,399',''],['Polki Bridal Set','₹2,499','₹3,299','Bestseller'],
+['Minimal Pearl Studs','₹349','₹499',''],['Layered Chain Necklace','₹1,099','₹1,549','New']];
+function card(p,i){return `<a href="kriza-product.html" class="pcard"><div class="img">${p[3]?`<span class="tag">${p[3]}</span>`:''}<span class="wish">${heart}</span><img src="${imgs[i]}" alt="${p[0]}" loading="lazy" width="400" height="400"></div><h4>${p[0]}</h4><div class="price"><b>${p[1]}</b>${p[2]?`<s>${p[2]}</s>`:''}</div></a>`}
+document.getElementById('grid').innerHTML=items.map((p,i)=>card(p,i)).join('');
+const pr=document.getElementById('priceR'),pm=document.getElementById('priceMax');
+pr.addEventListener('input',()=>pm.textContent='₹'+(+pr.value).toLocaleString('en-IN'));
+const ft=document.getElementById('filters');
+document.getElementById('ftOpen').addEventListener('click',()=>ft.classList.toggle('open'));
+</script>
+</body>
+</html>

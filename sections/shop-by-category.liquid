@@ -1,0 +1,74 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-cats section-{{ section.id }}-padding">
+  <div class="page-width" style="padding-left: 0; padding-right: 0;">
+    <div class="kriza-cats__row">
+      {%- for block in section.blocks -%}
+        {%- assign collection = block.settings.collection -%}
+        <a
+          href="{{ collection.url | default: block.settings.link | default: '#' }}"
+          class="kriza-cats__item"
+          {{ block.shopify_attributes }}
+        >
+          <div class="kriza-cats__icon" aria-hidden="true">{{ block.settings.icon_symbol | default: '◆' }}</div>
+          <div class="kriza-cats__name">{{ block.settings.title | default: collection.title | default: 'Category' }}</div>
+          {%- if block.settings.count != blank -%}
+            <div class="kriza-cats__count">{{ block.settings.count }}</div>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by category",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 8, "unit": "px", "label": "Padding top", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 8, "unit": "px", "label": "Padding bottom", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "count", "label": "Item count label", "default": "View all" },
+        { "type": "text", "id": "icon_symbol", "label": "Icon symbol", "default": "◆" },
+        { "type": "url", "id": "link", "label": "Link override" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by category",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Earrings", "icon_symbol": "◆" } },
+        { "type": "category", "settings": { "title": "Necklaces", "icon_symbol": "◇" } },
+        { "type": "category", "settings": { "title": "Bangles", "icon_symbol": "○" } },
+        { "type": "category", "settings": { "title": "Rings", "icon_symbol": "◎" } },
+        { "type": "category", "settings": { "title": "Anklets", "icon_symbol": "◈" } },
+        { "type": "category", "settings": { "title": "German Silver (Imitation)", "icon_symbol": "◉" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

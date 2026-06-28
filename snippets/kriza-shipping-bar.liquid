@@ -1,0 +1,29 @@
+{%- liquid
+  assign threshold_rupees = settings.kriza_free_shipping_threshold | default: 999
+  assign threshold = threshold_rupees | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign progress = cart.total_price | times: 100 | divided_by: threshold
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+
+{%- if cart != empty -%}
+  {%- if cart.total_price >= threshold -%}
+    <div class="kriza-shipping-bar kriza-shipping-bar--success" role="status">
+      <span>You've unlocked <strong>free shipping</strong> on this order.</span>
+      <div class="kriza-shipping-bar__track" aria-hidden="true">
+        <div class="kriza-shipping-bar__fill" style="width: 100%;"></div>
+      </div>
+    </div>
+  {%- else -%}
+    <div class="kriza-shipping-bar" role="status">
+      <span>
+        Add <strong>{{ remaining | money }}</strong> more for free shipping (orders over {{ threshold | money }}).
+      </span>
+      <div class="kriza-shipping-bar__track" aria-hidden="true">
+        <div class="kriza-shipping-bar__fill" style="width: {{ progress }}%;"></div>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

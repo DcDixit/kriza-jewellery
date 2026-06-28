@@ -1,0 +1,84 @@
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="kriza-news kriza-reveal">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <span class="kriza-vlabel">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p>{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+
+      {% form 'customer', class: 'kriza-news-form newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="kriza-news-form__row">
+          <input
+            type="email"
+            name="contact[email]"
+            id="NewsletterEmail-{{ section.id }}"
+            placeholder="{{ 'newsletter.label' | t }}"
+            aria-label="{{ 'newsletter.label' | t }}"
+            required
+          >
+          <button type="submit" name="commit">
+            {{ section.settings.button_label | default: 'Subscribe' }}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        {%- if section.settings.fine_print != blank -%}
+          <span class="kriza-news-form__fine">{{ section.settings.fine_print }}</span>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form__message form__message--success" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="form__message" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter signup",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "Join the List" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "10% off your <em>first</em> order" },
+    { "type": "text", "id": "text", "label": "Subtext", "default": "Early access to new drops and festive edits. No noise — just the good stuff." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    {
+      "type": "text",
+      "id": "fine_print",
+      "label": "Fine print",
+      "default": "By subscribing you agree to receive Kriza emails. Unsubscribe anytime."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding top", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding bottom", "default": 64 }
+  ],
+  "presets": [{ "name": "Newsletter signup" }]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+<kriza-product-extras>
+  {%- if settings.show_pincode_checker -%}
+    <div class="kriza-pincode" {{ block.shopify_attributes }}>
+      <strong>{{ block.settings.heading | default: 'Check delivery' }}</strong>
+      <form data-pincode-form data-delivery-message="{{ settings.pincode_delivery_message | escape }}">
+        <div class="kriza-pincode__row">
+          <input
+            type="text"
+            name="pincode"
+            class="kriza-pincode__input"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="{{ 'kriza.product.pincode_placeholder' | t }}"
+            aria-label="{{ 'kriza.product.pincode_placeholder' | t }}"
+          >
+          <button type="submit" class="kriza-btn kriza-btn--secondary">{{ 'kriza.product.check' | t }}</button>
+        </div>
+      </form>
+      <p data-pincode-result class="caption"></p>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.show_cod_note and settings.cod_order_value_cap > 0 -%}
+    {%- liquid
+      assign cap_formatted = settings.cod_order_value_cap | times: 100 | money_without_trailing_zeros
+      assign cod_text = settings.cod_note_text | replace: '{{ amount }}', cap_formatted
+    -%}
+    <p class="kriza-cod-note">{{ cod_text }}</p>
+  {%- endif -%}
+</kriza-product-extras>

@@ -1,0 +1,1652 @@
+/* Kriza v2 — unified brand design system (Shopify + prototypes) */
+
+:root {
+  --kriza-ink: var(--kriza-text-setting, #1a1614);
+  --kriza-primary: var(--kriza-primary-setting, #5c1a28);
+  --kriza-gold: var(--kriza-gold-setting, #c9a24b);
+  --kriza-accent: var(--kriza-accent-setting, #c9a24b);
+  --kriza-bg: var(--kriza-bg-setting, #f6f1e9);
+  --kriza-bone: var(--kriza-bg-setting, #f6f1e9);
+  --kriza-text: var(--kriza-text-setting, #1a1614);
+  --kriza-paper: #fbf8f2;
+  --kriza-line: #e0d4c2;
+  --kriza-mist: #ede5d8;
+  --kriza-muted: #6b6055;
+  --kriza-muted-light: #8a7d6f;
+  --kriza-space-1: 8px;
+  --kriza-space-2: 16px;
+  --kriza-space-3: 24px;
+  --kriza-space-4: 32px;
+  --kriza-space-5: 40px;
+  --kriza-space-6: 48px;
+  --kriza-space-7: 64px;
+  --kriza-space-8: 80px;
+  --kriza-space-9: 120px;
+  --kriza-radius: 0;
+  --kriza-radius-round: 50%;
+  --kriza-max-width: 132rem;
+  --kriza-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-weight: 300;
+}
+
+h1 em,
+h2 em,
+.h0 em,
+.h1 em,
+.h2 em {
+  font-style: italic;
+  color: var(--kriza-primary);
+}
+
+/* ── Typography ── */
+.kriza-vlabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--kriza-primary);
+}
+
+.kriza-vlabel::before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--kriza-gold);
+  flex-shrink: 0;
+}
+
+.kriza-vlabel--no-rule::before {
+  display: none;
+}
+
+.kriza-section {
+  padding-top: var(--kriza-space-8);
+  padding-bottom: var(--kriza-space-8);
+}
+
+.kriza-section--compact {
+  padding-top: var(--kriza-space-6);
+  padding-bottom: var(--kriza-space-6);
+}
+
+.kriza-section--tight {
+  padding-top: var(--kriza-space-5);
+  padding-bottom: var(--kriza-space-5);
+}
+
+.kriza-sec-intro {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--kriza-space-5);
+  align-items: end;
+  margin-bottom: 60px;
+}
+
+.kriza-sec-intro h2 {
+  margin-top: 20px;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.kriza-sec-intro h2 em {
+  font-style: italic;
+  color: var(--kriza-primary);
+}
+
+.kriza-sec-intro__text {
+  font-size: 15.5px;
+  color: var(--kriza-muted);
+  max-width: 440px;
+  justify-self: end;
+  text-align: left;
+  padding-bottom: 8px;
+  line-height: 1.7;
+}
+
+.kriza-section__heading {
+  margin-bottom: var(--kriza-space-3);
+}
+
+.kriza-section__heading--center {
+  text-align: center;
+}
+
+.kriza-section__subheading {
+  margin-bottom: var(--kriza-space-4);
+  color: var(--kriza-muted);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.kriza-section__subheading--center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.kriza-center-cta {
+  text-align: center;
+  margin-top: var(--kriza-space-7);
+}
+
+/* ── Buttons ── */
+.kriza-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 17px 32px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--kriza-ink);
+  background: var(--kriza-ink);
+  color: var(--kriza-bone);
+  transition: background 0.35s var(--kriza-ease), color 0.35s var(--kriza-ease), border-color 0.35s var(--kriza-ease);
+}
+
+.kriza-btn .kriza-btn__arrow {
+  transition: transform 0.35s var(--kriza-ease);
+}
+
+.kriza-btn:hover {
+  background: transparent;
+  color: var(--kriza-ink);
+  opacity: 1;
+}
+
+.kriza-btn:hover .kriza-btn__arrow {
+  transform: translateX(5px);
+}
+
+.kriza-btn--primary {
+  background: var(--kriza-primary);
+  border-color: var(--kriza-primary);
+  color: var(--kriza-bone);
+}
+
+.kriza-btn--primary:hover {
+  background: transparent;
+  color: var(--kriza-primary);
+}
+
+.kriza-btn--secondary,
+.kriza-btn--line {
+  background: transparent;
+  color: var(--kriza-ink);
+  border-color: var(--kriza-ink);
+}
+
+.kriza-btn--secondary:hover,
+.kriza-btn--line:hover {
+  background: var(--kriza-ink);
+  color: var(--kriza-bone);
+}
+
+.kriza-btn--bone {
+  background: var(--kriza-bone);
+  color: var(--kriza-ink);
+  border-color: var(--kriza-bone);
+}
+
+.kriza-btn--bone:hover {
+  background: transparent;
+  color: var(--kriza-bone);
+  border-color: var(--kriza-bone);
+}
+
+.kriza-btn:focus-visible {
+  outline: 2px solid var(--kriza-gold);
+  outline-offset: 3px;
+}
+
+/* ── Badges ── */
+.kriza-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.kriza-badge--accent,
+.kriza-badge--gold {
+  background: var(--kriza-gold);
+  color: var(--kriza-ink);
+}
+
+.kriza-badge--sale {
+  background: var(--kriza-primary);
+  color: var(--kriza-bone);
+}
+
+.kriza-badge--hypo {
+  background: rgba(201, 162, 75, 0.15);
+  color: var(--kriza-text);
+  border: 1px solid var(--kriza-gold);
+}
+
+/* ── Trust marquee ── */
+.kriza-marq {
+  border-block: 1px solid var(--kriza-line);
+  overflow: hidden;
+  background: var(--kriza-paper);
+}
+
+.kriza-marq__track {
+  display: flex;
+  gap: 64px;
+  white-space: nowrap;
+  padding: 18px 0;
+  animation: kriza-marquee 28s linear infinite;
+  width: max-content;
+}
+
+.kriza-marq__track span {
+  font-style: italic;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.kriza-marq__track span::after {
+  content: '✦';
+  color: var(--kriza-gold);
+  font-style: normal;
+  font-size: 11px;
+}
+
+.kriza-marq:hover .kriza-marq__track {
+  animation-play-state: paused;
+}
+
+@keyframes kriza-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Hero (split editorial) ── */
+.kriza-hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: stretch;
+  min-height: min(100vh, 900px);
+}
+
+.kriza-hero-split__content {
+  padding: var(--kriza-space-7) var(--kriza-space-6) var(--kriza-space-7) var(--kriza-space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kriza-hero-split__index {
+  font-style: italic;
+  font-size: 15px;
+  color: var(--kriza-gold);
+  margin-bottom: 30px;
+}
+
+.kriza-hero-split__content h1 {
+  font-size: clamp(52px, 6.4vw, 98px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.kriza-hero-split__content h1 em {
+  font-style: italic;
+  color: var(--kriza-primary);
+}
+
+.kriza-hero-split__sub {
+  font-size: 16.5px;
+  color: var(--kriza-muted);
+  max-width: 380px;
+  margin: 32px 0 40px;
+  line-height: 1.7;
+}
+
+.kriza-hero-split__cta {
+  align-self: flex-start;
+}
+
+.kriza-hero-split__meta {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid var(--kriza-line);
+  max-width: 480px;
+}
+
+.kriza-hero-split__meta-num {
+  font-size: 30px;
+  color: var(--kriza-primary);
+  display: block;
+  line-height: 1;
+}
+
+.kriza-hero-split__meta-label {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kriza-muted-light);
+  margin-top: 6px;
+}
+
+.kriza-hero-split__media {
+  position: relative;
+  min-height: 420px;
+  background: linear-gradient(155deg, #6a2030, var(--kriza-primary) 50%, #3d1119);
+  overflow: hidden;
+}
+
+.kriza-hero-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+}
+
+.kriza-hero-split__frame {
+  position: absolute;
+  inset: 48px;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kriza-hero-split__caption {
+  position: absolute;
+  left: 48px;
+  bottom: 64px;
+  color: var(--kriza-bone);
+  z-index: 3;
+}
+
+.kriza-hero-split__caption .kriza-vlabel {
+  color: var(--kriza-gold);
+}
+
+.kriza-hero-split__caption .kriza-vlabel::before {
+  background: var(--kriza-gold);
+}
+
+.kriza-hero-split__caption-name {
+  font-style: italic;
+  font-size: 23px;
+  margin-top: 8px;
+}
+
+.kriza-hero-split__caption-price {
+  font-size: 17px;
+  color: #d9c5b4;
+  margin-top: 2px;
+}
+
+/* Legacy centered hero fallback */
+.kriza-hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.kriza-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.kriza-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kriza-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 22, 20, 0.65), transparent 60%);
+}
+
+.kriza-hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: var(--kriza-space-4) var(--kriza-space-2);
+  max-width: 640px;
+  color: var(--kriza-bone);
+}
+
+/* ── Editorial featured collections ── */
+.kriza-feat {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+}
+
+.kriza-feat__item {
+  position: relative;
+  overflow: hidden;
+  color: var(--kriza-bone);
+  display: flex;
+  align-items: flex-end;
+  min-height: 270px;
+  text-decoration: none;
+}
+
+.kriza-feat__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 22, 20, 0.62), rgba(26, 22, 20, 0.05) 60%);
+  z-index: 1;
+}
+
+.kriza-feat__media {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s var(--kriza-ease);
+}
+
+.kriza-feat__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kriza-feat__item:hover .kriza-feat__media {
+  transform: scale(1.05);
+}
+
+.kriza-feat__cap {
+  position: relative;
+  z-index: 2;
+  padding: 30px;
+}
+
+.kriza-feat__cap .kriza-vlabel {
+  color: var(--kriza-gold);
+}
+
+.kriza-feat__cap .kriza-vlabel::before {
+  background: var(--kriza-gold);
+}
+
+.kriza-feat__cap h3 {
+  font-size: 30px;
+  font-style: italic;
+  margin-top: 6px;
+  color: var(--kriza-bone);
+}
+
+.kriza-feat__arrow {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 14px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.4s var(--kriza-ease);
+}
+
+.kriza-feat__item:hover .kriza-feat__arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kriza-feat__item--tall {
+  grid-column: span 5;
+  min-height: 560px;
+}
+
+.kriza-feat__item--wide {
+  grid-column: span 7;
+}
+
+/* Simple tile grid fallback */
+.kriza-grid {
+  display: grid;
+  gap: var(--kriza-space-2);
+}
+
+.kriza-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.kriza-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.kriza-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.kriza-tile {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.kriza-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.6s var(--kriza-ease);
+}
+
+.kriza-tile:hover img {
+  transform: scale(1.04);
+}
+
+.kriza-tile__label {
+  padding: 18px 2px 0;
+  font-size: 13.5px;
+}
+
+/* ── Category band ── */
+.kriza-cats {
+  background: var(--kriza-ink);
+  color: var(--kriza-bone);
+}
+
+.kriza-cats__row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.kriza-cats__item {
+  padding: 54px 24px;
+  text-align: center;
+  border-right: 1px solid rgba(201, 162, 75, 0.18);
+  transition: background 0.4s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.kriza-cats__item:last-child {
+  border-right: none;
+}
+
+.kriza-cats__item:hover {
+  background: rgba(92, 26, 40, 0.4);
+}
+
+.kriza-cats__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--kriza-gold);
+  font-size: 28px;
+}
+
+.kriza-cats__name {
+  font-style: italic;
+  font-size: 21px;
+}
+
+.kriza-cats__count {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 233, 0.5);
+  margin-top: 8px;
+}
+
+/* ── Why choose us ── */
+.kriza-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--kriza-line);
+}
+
+.kriza-why-item {
+  padding: 48px 36px 48px 0;
+  border-bottom: 1px solid var(--kriza-line);
+  border-right: 1px solid var(--kriza-line);
+}
+
+.kriza-why-item:nth-child(3n) {
+  border-right: none;
+  padding-right: 0;
+}
+
+.kriza-why-item:nth-child(3n + 1) {
+  padding-left: 0;
+}
+
+.kriza-why-item:not(:nth-child(3n + 1)) {
+  padding-left: 36px;
+}
+
+.kriza-why-item__num {
+  font-style: italic;
+  font-size: 14px;
+  color: var(--kriza-gold);
+}
+
+.kriza-why-item__icon {
+  font-size: 28px;
+  color: var(--kriza-primary);
+  margin: 18px 0;
+  line-height: 1;
+}
+
+.kriza-why-item h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.kriza-why-item p {
+  font-size: 14px;
+  color: var(--kriza-muted);
+  line-height: 1.7;
+}
+
+.kriza-trust {
+  text-align: center;
+  padding: var(--kriza-space-2);
+}
+
+.kriza-trust__icon {
+  font-size: 1.75rem;
+  margin-bottom: var(--kriza-space-1);
+  color: var(--kriza-gold);
+}
+
+/* ── Reviews (bordeaux band) ── */
+.kriza-reviews {
+  background: var(--kriza-primary);
+  color: var(--kriza-bone);
+}
+
+.kriza-reviews .kriza-vlabel {
+  color: var(--kriza-gold);
+}
+
+.kriza-reviews .kriza-vlabel::before {
+  background: var(--kriza-gold);
+}
+
+.kriza-reviews .kriza-sec-intro h2 {
+  color: var(--kriza-bone);
+}
+
+.kriza-reviews .kriza-sec-intro h2 em {
+  color: var(--kriza-gold);
+}
+
+.kriza-reviews .kriza-sec-intro__text {
+  color: rgba(246, 241, 233, 0.65);
+}
+
+.kriza-rev-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.kriza-review-card {
+  padding: 0 40px;
+  border-right: 1px solid rgba(201, 162, 75, 0.22);
+  background: transparent;
+  border-radius: 0;
+}
+
+.kriza-review-card:first-child {
+  padding-left: 0;
+}
+
+.kriza-review-card:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.kriza-stars {
+  color: var(--kriza-gold);
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.kriza-review-card blockquote {
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--kriza-bone);
+  margin-bottom: 26px;
+}
+
+.kriza-review-card .kriza-review__who {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9c5b4;
+}
+
+.kriza-review-card .kriza-review__who strong {
+  color: var(--kriza-bone);
+  font-weight: 500;
+}
+
+/* ── Craftsmanship story ── */
+.kriza-craft {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0;
+  align-items: stretch;
+  min-height: 560px;
+}
+
+.kriza-craft__art {
+  position: relative;
+  background: linear-gradient(155deg, #3d3026, #6a5440);
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.kriza-craft__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kriza-craft__frame {
+  position: absolute;
+  inset: 32px;
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kriza-craft__text {
+  background: var(--kriza-ink);
+  color: var(--kriza-bone);
+  padding: 84px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kriza-craft__text .kriza-vlabel {
+  color: var(--kriza-gold);
+}
+
+.kriza-craft__text .kriza-vlabel::before {
+  background: var(--kriza-gold);
+}
+
+.kriza-craft__text h2 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  margin: 22px 0;
+}
+
+.kriza-craft__text h2 em {
+  font-style: italic;
+  color: var(--kriza-gold);
+}
+
+.kriza-craft__text .rte,
+.kriza-craft__text p {
+  color: rgba(246, 241, 233, 0.72);
+  font-size: 15.5px;
+  margin-bottom: 16px;
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.kriza-story {
+  display: grid;
+  gap: var(--kriza-space-4);
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .kriza-story {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ── Festival banner ── */
+.kriza-fest {
+  position: relative;
+  background: linear-gradient(120deg, var(--kriza-primary), #7a5038);
+  color: var(--kriza-bone);
+  text-align: center;
+  padding: 110px 24px;
+  overflow: hidden;
+}
+
+.kriza-fest__frame {
+  position: absolute;
+  inset: 32px;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  pointer-events: none;
+}
+
+.kriza-fest .kriza-vlabel {
+  color: var(--kriza-gold);
+}
+
+.kriza-fest .kriza-vlabel::before {
+  background: var(--kriza-gold);
+}
+
+.kriza-fest h2 {
+  font-size: clamp(38px, 5vw, 70px);
+  margin: 18px 0 28px;
+  font-style: italic;
+}
+
+.kriza-festival {
+  padding: var(--kriza-space-4) var(--kriza-space-2);
+  text-align: center;
+}
+
+/* ── Instagram ── */
+.kriza-instagram__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media screen and (min-width: 750px) {
+  .kriza-instagram__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.kriza-instagram__item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+.kriza-instagram__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--kriza-ease);
+}
+
+.kriza-instagram__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kriza-primary);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.kriza-instagram__item:hover::after {
+  opacity: 0.12;
+}
+
+.kriza-instagram__item:hover img {
+  transform: scale(1.05);
+}
+
+/* ── Newsletter (editorial 2-col) ── */
+.kriza-news {
+  background: var(--kriza-paper);
+  border: 1px solid var(--kriza-line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 72px 64px;
+}
+
+.kriza-news h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  margin-top: 14px;
+}
+
+.kriza-news h2 em {
+  font-style: italic;
+  color: var(--kriza-primary);
+}
+
+.kriza-news > div > p {
+  color: var(--kriza-muted);
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.kriza-news-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kriza-news-form__row {
+  display: flex;
+  border-bottom: 1px solid var(--kriza-ink);
+  padding-bottom: 12px;
+}
+
+.kriza-news-form__row input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 15px;
+  outline: none;
+  color: var(--kriza-ink);
+  min-height: 44px;
+}
+
+.kriza-news-form__row input::placeholder {
+  color: #a89a8a;
+}
+
+.kriza-news-form__row button {
+  background: none;
+  border: none;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--kriza-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kriza-news-form__fine {
+  font-size: 11.5px;
+  color: var(--kriza-muted-light);
+}
+
+.kriza-newsletter-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: none;
+  margin: 0;
+}
+
+/* ── FAQ ── */
+.kriza-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.kriza-faq-grid h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin-top: 20px;
+}
+
+.kriza-faq-grid h2 em {
+  font-style: italic;
+  color: var(--kriza-primary);
+}
+
+.kriza-faq-grid__sub {
+  font-size: 14px;
+  color: var(--kriza-muted);
+  margin-top: 18px;
+  max-width: 280px;
+  line-height: 1.7;
+}
+
+.kriza-faq details,
+.kriza-faq .kriza-faq__item {
+  border-bottom: 1px solid var(--kriza-line);
+}
+
+.kriza-faq details:first-child,
+.kriza-faq .kriza-faq__item:first-child {
+  border-top: 1px solid var(--kriza-line);
+}
+
+.kriza-faq summary {
+  cursor: pointer;
+  font-size: 23px;
+  padding: 26px 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  transition: color 0.3s;
+}
+
+.kriza-faq summary:hover {
+  color: var(--kriza-primary);
+}
+
+.kriza-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.kriza-faq summary::after {
+  content: '+';
+  color: var(--kriza-gold);
+  font-size: 22px;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.kriza-faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.kriza-faq .rte {
+  padding: 0 0 26px;
+  color: var(--kriza-muted);
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+/* ── Product cards (Dawn overrides) ── */
+.product-card-wrapper .card__media,
+.product-card-wrapper .card .card__inner {
+  background: var(--kriza-mist);
+}
+
+.product-card-wrapper .card__media img {
+  transition: transform 0.6s var(--kriza-ease);
+}
+
+.product-card-wrapper:hover .card__media img:first-child {
+  transform: scale(1.04);
+}
+
+.product-card-wrapper .card__heading {
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.product-card-wrapper .price-item--sale,
+.product-card-wrapper .price-item--last {
+  color: var(--kriza-primary);
+  font-weight: 500;
+}
+
+.product-card-wrapper .card__badge {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+
+.product-card-wrapper .card__content {
+  padding: 18px 2px 0;
+}
+
+.product-card-wrapper .card__information {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.product-card-wrapper .card-information {
+  flex: 1;
+}
+
+.product-card-wrapper .price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.product-card-wrapper .price .price-item--regular {
+  font-size: 11.5px;
+  color: #a89a8a;
+}
+
+/* ── Shipping progress bar ── */
+.kriza-shipping-bar {
+  padding: 14px 16px;
+  background: var(--kriza-paper);
+  border: 1px solid var(--kriza-line);
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--kriza-muted);
+}
+
+.kriza-shipping-bar__track {
+  height: 4px;
+  background: var(--kriza-line);
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.kriza-shipping-bar__fill {
+  height: 100%;
+  background: var(--kriza-gold);
+  transition: width 0.4s var(--kriza-ease);
+}
+
+.kriza-shipping-bar--success {
+  border-color: rgba(63, 125, 86, 0.3);
+  background: rgba(63, 125, 86, 0.06);
+  color: #3f7d56;
+}
+
+.kriza-shipping-bar--success .kriza-shipping-bar__fill {
+  background: #3f7d56;
+  width: 100% !important;
+}
+
+/* ── PDP trust row ── */
+.kriza-pdp-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.kriza-pdp-trust__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--kriza-line);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--kriza-muted);
+}
+
+.kriza-pdp-trust__item svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--kriza-gold);
+  stroke-width: 1.3;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* ── WhatsApp FAB ── */
+.kriza-whatsapp {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--kriza-radius-round);
+  background-color: var(--kriza-primary);
+  color: var(--kriza-bone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px -8px rgba(92, 26, 40, 0.6);
+  transition: transform 0.3s var(--kriza-ease);
+}
+
+.kriza-whatsapp:hover {
+  transform: scale(1.08);
+  color: var(--kriza-bone);
+}
+
+.kriza-whatsapp svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ── Announcement bar polish ── */
+.announcement-bar-section .announcement-bar {
+  background: var(--kriza-ink) !important;
+  color: var(--kriza-bone) !important;
+}
+
+.announcement-bar-section .announcement-bar__message {
+  font-size: 12px !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.announcement-bar-section .announcement-bar__message a {
+  color: var(--kriza-gold);
+}
+
+/* ── Product page extras ── */
+.kriza-product-extras {
+  margin-top: var(--kriza-space-2);
+}
+
+.kriza-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kriza-space-1);
+  align-items: center;
+  margin-top: var(--kriza-space-2);
+}
+
+.kriza-product-actions .product-form__submit {
+  flex: 1 1 auto;
+}
+
+.kriza-wishlist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--kriza-line);
+  background: var(--kriza-paper);
+  cursor: pointer;
+  color: var(--kriza-ink);
+  transition: border-color 0.25s;
+}
+
+.kriza-wishlist-btn:hover {
+  border-color: var(--kriza-ink);
+}
+
+.kriza-low-stock {
+  color: var(--kriza-primary);
+  font-weight: 500;
+  font-size: 14px;
+  margin: var(--kriza-space-1) 0;
+}
+
+.kriza-pincode {
+  margin-top: var(--kriza-space-2);
+  padding: var(--kriza-space-2);
+  background: var(--kriza-paper);
+  border: 1px solid var(--kriza-line);
+}
+
+.kriza-pincode__row {
+  display: flex;
+  gap: var(--kriza-space-1);
+  margin-top: var(--kriza-space-1);
+}
+
+.kriza-pincode__input {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 var(--kriza-space-1);
+  border: none;
+  border-bottom: 1px solid var(--kriza-ink);
+  background: transparent;
+  outline: none;
+}
+
+.kriza-cod-note {
+  margin-top: var(--kriza-space-1);
+  font-size: 0.875rem;
+  color: var(--kriza-muted);
+}
+
+.kriza-size-guide__trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  color: var(--kriza-primary);
+  font-size: inherit;
+  font-style: italic;
+  border-bottom: 1px solid var(--kriza-gold);
+}
+
+.kriza-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kriza-space-2);
+}
+
+.kriza-modal.is-open {
+  display: flex;
+}
+
+.kriza-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 22, 20, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.kriza-modal__panel {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--kriza-bone);
+  padding: 40px;
+}
+
+.kriza-modal__close {
+  position: absolute;
+  top: var(--kriza-space-2);
+  right: var(--kriza-space-2);
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  line-height: 1;
+  color: var(--kriza-muted-light);
+}
+
+.kriza-modal__close:focus-visible {
+  outline: 2px solid var(--kriza-gold);
+  outline-offset: 2px;
+}
+
+/* ── Sticky mobile ATC ── */
+.kriza-sticky-atc {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  padding: 12px 20px;
+  background: var(--kriza-bone);
+  border-top: 1px solid var(--kriza-line);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  gap: var(--kriza-space-2);
+  align-items: center;
+}
+
+@media screen and (max-width: 749px) {
+  .kriza-sticky-atc {
+    display: flex;
+  }
+
+  .kriza-sticky-atc .kriza-sticky-atc__price {
+    flex: 1;
+    font-weight: 500;
+    color: var(--kriza-primary);
+  }
+
+  .kriza-sticky-atc .button {
+    flex-shrink: 0;
+    min-width: 140px;
+  }
+
+  body:has(.kriza-sticky-atc) {
+    padding-bottom: 72px;
+  }
+
+  body:has(.kriza-sticky-atc) .kriza-whatsapp {
+    bottom: 84px;
+  }
+}
+
+/* ── Footer ── */
+.kriza-footer__brand-name {
+  font-size: 38px;
+  font-weight: 500;
+}
+
+.kriza-footer__brand-tag {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--kriza-gold);
+  margin-top: 4px;
+}
+
+.kriza-footer__brand-text {
+  font-size: 14px;
+  opacity: 0.6;
+  margin: 24px 0 0;
+  max-width: 300px;
+  line-height: 1.7;
+}
+
+.kriza-footer__trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kriza-space-5);
+  padding: 30px 0;
+  border-top: 1px solid rgba(201, 162, 75, 0.2);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.kriza-footer__trust-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.kriza-footer__columns {
+  display: grid;
+  gap: var(--kriza-space-4);
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .kriza-footer__columns {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
+}
+
+.kriza-footer__heading {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--kriza-gold);
+  margin-bottom: 22px;
+  font-weight: 500;
+}
+
+.kriza-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kriza-footer__links li {
+  margin-bottom: 13px;
+}
+
+.kriza-footer__links a {
+  text-decoration: none;
+  opacity: 0.7;
+  font-size: 14px;
+  transition: opacity 0.25s, color 0.25s;
+}
+
+.kriza-footer__links a:hover {
+  opacity: 1;
+}
+
+.kriza-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 26px;
+  border-top: 1px solid rgba(246, 241, 233, 0.1);
+  font-size: 12px;
+  opacity: 0.45;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ── Cart & pricing ── */
+.cart-items,
+.customer {
+  --kriza-cart-accent: var(--kriza-primary);
+}
+
+.price--on-sale .price-item--regular {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: #a89a8a;
+}
+
+.kriza-mrp-label {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-right: 4px;
+}
+
+/* ── Focus & accessibility ── */
+:focus-visible {
+  outline: 2px solid var(--kriza-gold);
+  outline-offset: 2px;
+}
+
+/* ── Reveal animation ── */
+.kriza-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s var(--kriza-ease);
+}
+
+.kriza-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Responsive ── */
+@media screen and (max-width: 989px) {
+  .kriza-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kriza-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kriza-hero-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .kriza-hero-split__content {
+    padding: 120px var(--kriza-space-3) 48px;
+  }
+
+  .kriza-hero-split__media {
+    min-height: 62vh;
+  }
+
+  .kriza-feat {
+    grid-template-columns: 1fr;
+  }
+
+  .kriza-feat__item--tall,
+  .kriza-feat__item--wide {
+    grid-column: span 1;
+    min-height: 300px;
+  }
+
+  .kriza-craft {
+    grid-template-columns: 1fr;
+  }
+
+  .kriza-craft__text {
+    padding: 60px 40px;
+  }
+
+  .kriza-news {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 54px 40px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .kriza-sec-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .kriza-sec-intro__text {
+    justify-self: start;
+  }
+
+  .kriza-section {
+    padding-top: var(--kriza-space-7);
+    padding-bottom: var(--kriza-space-7);
+  }
+
+  .kriza-cats__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kriza-cats__item {
+    border-bottom: 1px solid rgba(201, 162, 75, 0.18);
+  }
+
+  .kriza-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kriza-why-item {
+    padding: 36px 0 !important;
+    border-right: none;
+  }
+
+  .kriza-rev-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kriza-review-card {
+    padding: 36px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+  }
+
+  .kriza-review-card:last-child {
+    border-bottom: none;
+  }
+
+  .kriza-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .kriza-grid--2,
+  .kriza-grid--3,
+  .kriza-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .kriza-marq__track,
+  .kriza-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .kriza-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

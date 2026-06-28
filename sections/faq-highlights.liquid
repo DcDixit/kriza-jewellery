@@ -1,0 +1,97 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="kriza-faq-grid kriza-reveal">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <span class="kriza-vlabel">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="kriza-faq-grid__sub">{{ section.settings.subtext }}</p>
+        {%- endif -%}
+      </div>
+      <div class="kriza-faq">
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question }}</summary>
+            <div class="rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if section.settings.view_all_link != blank -%}
+      <p style="text-align: center; margin-top: 24px;">
+        <a href="{{ section.settings.view_all_link }}" class="kriza-btn kriza-btn--line">
+          {{ section.settings.view_all_label | default: 'View all FAQs' }}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ highlights",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "Good to Know" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "Questions,<br><em>answered</em>" },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Can't find what you're after? Our team replies on WhatsApp within a few hours."
+    },
+    { "type": "url", "id": "view_all_link", "label": "View all FAQs link" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all FAQs" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding top", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding bottom", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is your return policy?" },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>We offer easy 7-day returns on unused items in original packaging.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ highlights",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "How long will delivery take?", "answer": "<p>Orders dispatch within 1–2 working days and typically arrive in 4–7 days across India.</p>" } },
+        { "type": "faq", "settings": { "question": "Is Cash on Delivery available?", "answer": "<p>Yes — COD is available on eligible orders across India.</p>" } },
+        { "type": "faq", "settings": { "question": "Will it tarnish or irritate my skin?", "answer": "<p>Our pieces are nickel-free and anti-tarnish coated. Store in the pouch provided for lasting shine.</p>" } },
+        { "type": "faq", "settings": { "question": "What is your return policy?", "answer": "<p>Easy 7-day returns on unused pieces in their original packaging.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

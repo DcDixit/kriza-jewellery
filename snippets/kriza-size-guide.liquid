@@ -1,0 +1,15 @@
+<kriza-product-extras>
+  {%- if block.settings.show_link -%}
+    <button type="button" class="kriza-size-guide__trigger" data-size-guide-open {{ block.shopify_attributes }}>
+      {{ block.settings.link_text | default: 'Size guide' }}
+    </button>
+    <div class="kriza-modal" data-size-guide-modal role="dialog" aria-modal="true" aria-label="{{ block.settings.link_text }}">
+      <div class="kriza-modal__backdrop"></div>
+      <div class="kriza-modal__panel">
+        <button type="button" class="kriza-modal__close" data-size-guide-close aria-label="Close">&times;</button>
+        <h3>{{ block.settings.modal_heading | default: 'Size Guide' }}</h3>
+        <div class="rte">{{ block.settings.size_guide_content }}</div>
+      </div>
+    </div>
+  {%- endif -%}
+</kriza-product-extras>

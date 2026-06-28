@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "tracking": {
+      "type": "order-tracking",
+      "settings": {
+        "heading": "Track Your Order",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": ["tracking"]
+}

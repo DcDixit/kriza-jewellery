@@ -1,0 +1,48 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "site_footer": {
+      "type": "site-footer",
+      "blocks": {
+        "shop_1": { "type": "shop_link", "settings": { "label": "Earrings" } },
+        "shop_2": { "type": "shop_link", "settings": { "label": "Necklace Sets" } },
+        "shop_3": { "type": "shop_link", "settings": { "label": "Bangles & Bracelets" } },
+        "shop_4": { "type": "shop_link", "settings": { "label": "Rings" } },
+        "shop_5": { "type": "shop_link", "settings": { "label": "German Silver (Imitation)", "link": "/collections/german-silver-imitation" } },
+        "help_1": { "type": "help_link", "settings": { "label": "Shipping", "link": "/policies/shipping-policy" } },
+        "help_2": { "type": "help_link", "settings": { "label": "Returns", "link": "/policies/refund-policy" } },
+        "help_3": { "type": "help_link", "settings": { "label": "FAQ", "link": "/pages/faq" } },
+        "help_4": { "type": "help_link", "settings": { "label": "Track Order", "link": "/pages/track-order" } },
+        "co_1": { "type": "company_link", "settings": { "label": "About Us", "link": "/pages/about" } },
+        "co_2": { "type": "company_link", "settings": { "label": "Contact", "link": "/pages/contact" } }
+      },
+      "block_order": [
+        "shop_1",
+        "shop_2",
+        "shop_3",
+        "shop_4",
+        "shop_5",
+        "help_1",
+        "help_2",
+        "help_3",
+        "help_4",
+        "co_1",
+        "co_2"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "newsletter_enable": true,
+        "newsletter_heading": "Stay in touch",
+        "show_social": true,
+        "trust_secure": true,
+        "trust_cod": true,
+        "trust_returns": true,
+        "show_policy": true,
+        "padding_top": 48,
+        "padding_bottom": 24
+      }
+    }
+  },
+  "order": ["site_footer"]
+}

@@ -1,0 +1,186 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-hero-split section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="kriza-hero-split__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="kriza-hero-split__index">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1>{{ section.settings.heading }}</h1>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="kriza-hero-split__sub">{{ section.settings.subheading }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link }}" class="kriza-btn kriza-hero-split__cta">
+        {{ section.settings.button_label }}
+        <span class="kriza-btn__arrow" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="kriza-hero-split__meta">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            <div {{ block.shopify_attributes }}>
+              <span class="kriza-hero-split__meta-num">{{ block.settings.number }}</span>
+              <span class="kriza-hero-split__meta-label">{{ block.settings.label }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="kriza-hero-split__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2000
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '(min-width: 990px) 50vw, 100vw',
+          widths: '550, 750, 1100, 1500, 2000',
+          alt: section.settings.image.alt | default: section.settings.heading
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+    <div class="kriza-hero-split__frame" aria-hidden="true"></div>
+    {%- if section.settings.featured_label != blank -%}
+      <div class="kriza-hero-split__caption">
+        <span class="kriza-vlabel kriza-vlabel--no-rule">{{ section.settings.featured_label }}</span>
+        {%- if section.settings.featured_title != blank -%}
+          <div class="kriza-hero-split__caption-name">{{ section.settings.featured_title }}</div>
+        {%- endif -%}
+        {%- if section.settings.featured_price != blank -%}
+          <div class="kriza-hero-split__caption-price">{{ section.settings.featured_price }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow line",
+      "default": "Est. Ahmedabad · Handcrafted in India"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Headline (use <em> for italic accent)",
+      "default": "Worn often,<br><em>never</em> saved."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheadline",
+      "default": "Handcrafted imitation jewellery shaped with the patience of fine work — made for festivals, weddings, and the quiet shine of an ordinary day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore the Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Featured piece caption"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Caption label",
+      "default": "Featured Piece"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Piece name"
+    },
+    {
+      "type": "text",
+      "id": "featured_price",
+      "label": "Price text",
+      "default": "From ₹399"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 8,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 8,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Trust stat",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "4.9" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Average Rating" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "2,400+", "label": "Pieces Delivered" } },
+        { "type": "stat", "settings": { "number": "4.9", "label": "Average Rating" } },
+        { "type": "stat", "settings": { "number": "100%", "label": "Hand-Checked" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

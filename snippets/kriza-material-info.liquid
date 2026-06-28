@@ -1,0 +1,6 @@
+{%- if product.metafields.custom.material != blank -%}
+  <div class="kriza-product-extras kriza-material rte" {{ block.shopify_attributes }}>
+    <strong>{{ block.settings.heading | default: 'Material' }}:</strong>
+    {{ product.metafields.custom.material | metafield_tag }}
+  </div>
+{%- endif -%}

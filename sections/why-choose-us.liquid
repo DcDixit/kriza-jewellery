@@ -1,0 +1,85 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-section section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="kriza-sec-intro kriza-reveal">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <span class="kriza-vlabel">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.description != blank -%}
+        <p class="kriza-sec-intro__text">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+    <div class="kriza-why-grid kriza-reveal">
+      {%- for block in section.blocks -%}
+        <div class="kriza-why-item" {{ block.shopify_attributes }}>
+          <span class="kriza-why-item__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="kriza-why-item__icon" aria-hidden="true">{{ block.settings.icon_symbol | default: '✦' }}</div>
+          <h3 class="h4">{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why choose us",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "The Kriza Difference" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "Quietly <em>considered</em>" },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Small details that you don't always see — but always feel. This is how every piece is made and sent."
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding bottom", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "icon_symbol", "label": "Icon symbol", "default": "✦" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Handcrafted & checked" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every piece is shaped and inspected by hand before it leaves us." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why choose us",
+      "blocks": [
+        { "type": "feature", "settings": { "icon_symbol": "✦", "title": "Handcrafted & checked", "text": "Every piece is shaped and inspected by hand before it leaves us." } },
+        { "type": "feature", "settings": { "icon_symbol": "◆", "title": "Kind to your skin", "text": "Nickel-free, hypoallergenic-tested, anti-tarnish coated — built for daily wear." } },
+        { "type": "feature", "settings": { "icon_symbol": "₹", "title": "Honestly priced", "text": "Made to look fine, priced to wear often. No inflated tags, no surprises." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

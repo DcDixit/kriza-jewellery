@@ -1,0 +1,47 @@
+{%- if request.page_type == 'product' and product -%}
+  {%- liquid
+    assign schema_variant = product.selected_or_first_available_variant
+    assign schema_availability = 'https://schema.org/OutOfStock'
+    if schema_variant.available
+      assign schema_availability = 'https://schema.org/InStock'
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "description": {{ product.description | strip_html | truncate: 500 | json }},
+      "image": [
+        {%- for media in product.media limit: 5 -%}
+          {%- if media.media_type == 'image' -%}
+            {{ media | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      "sku": {{ schema_variant.sku | default: schema_variant.id | json }},
+      "brand": {
+        "@type": "Brand",
+        "name": {{ product.vendor | default: shop.name | json }}
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": {{ request.origin | append: product.url | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ schema_variant.price | divided_by: 100.0 | json }},
+        "availability": {{ schema_availability | json }}
+        {%- if schema_variant.compare_at_price > schema_variant.price -%}
+        ,"priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}"
+        {%- endif -%}
+      }
+      {%- if product.metafields.reviews.rating.value != blank -%}
+      ,"aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ product.metafields.reviews.rating.value.rating | json }},
+        "reviewCount": {{ product.metafields.reviews.rating_count | default: 1 | json }},
+        "bestRating": {{ product.metafields.reviews.rating.value.scale_max | default: 5 | json }}
+      }
+      {%- endif -%}
+    }
+  </script>
+{%- endif -%}

@@ -1,0 +1,48 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+<section class="kriza-marq" aria-label="Store highlights">
+  <div class="kriza-marq__track" aria-hidden="true">
+    {%- for block in section.blocks -%}
+      <span>{{ block.settings.text }}</span>
+    {%- endfor -%}
+    {%- for block in section.blocks -%}
+      <span>{{ block.settings.text }}</span>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust marquee",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free Shipping Over ₹999"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust marquee",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Hand-Painted Meenakari" } },
+        { "type": "message", "settings": { "text": "Nickel-Free & Skin-Kind" } },
+        { "type": "message", "settings": { "text": "Free Shipping Over ₹999" } },
+        { "type": "message", "settings": { "text": "Cash on Delivery" } },
+        { "type": "message", "settings": { "text": "7-Day Easy Returns" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

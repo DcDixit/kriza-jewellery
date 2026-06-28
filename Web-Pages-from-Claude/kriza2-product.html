@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meenakari Jhumka Earrings | Kriza</title>
+<meta name="description" content="Hand-painted Meenakari Jhumka Earrings, ₹899. Nickel-free, hypoallergenic, handcrafted. Free shipping over ₹999. COD available across India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kriza2-common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Meenakari Jhumka Earrings","image":"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80","description":"Hand-painted meenakari jhumka earrings with pearl drop. Gold-plated brass, nickel-free, anti-tarnish coated.","brand":{"@type":"Brand","name":"Kriza"},"offers":{"@type":"Offer","url":"https://kriza.in/products/meenakari-jhumka","priceCurrency":"INR","price":"899","availability":"https://schema.org/InStock"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"38"}}
+</script>
+<style>
+:root{
+ --ink:#1A1614;--bordeaux:#5C1A28;--gold:#C9A24B;--bone:#F6F1E9;--taupe:#D9C5B4;--mist:#EDE5D8;
+ --paper:#FBF8F2;--line:#E0D4C2;--disp:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1320px;--gut:40px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bone);color:var(--ink);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--bordeaux);color:var(--bone)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:400;line-height:1.05;letter-spacing:-.015em}
+.vlabel{font-family:var(--sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--bordeaux)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:18px 32px;background:var(--ink);color:var(--bone);cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);border:1px solid var(--ink)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bone)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(251,248,242,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand .nm{font-family:var(--disp);font-size:30px;font-weight:500;letter-spacing:.04em}
+.brand .tg{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--bordeaux);margin-top:3px;font-weight:500}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:6px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s}
+.nav-links a:hover::after,.nav-links a.on::after{width:100%}
+.nav-icons{display:flex;gap:24px;align-items:center}
+.nav-icons svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.3;fill:none;cursor:pointer}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-8px;right:-9px;background:var(--bordeaux);color:var(--bone);font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{width:24px;height:1.5px;background:var(--ink);display:block}
+
+.crumb{padding:30px 0 0;font-size:12px;letter-spacing:.04em;color:#8a7d6f}
+.crumb a:hover{color:var(--bordeaux)}
+
+/* PDP */
+.pdp{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;padding:30px 0 90px;align-items:start}
+.gallery{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start;position:sticky;top:108px}
+.thumbs{display:flex;flex-direction:column;gap:12px}
+.thumb{aspect-ratio:1;background:linear-gradient(155deg,var(--mist),#e3d6c4);border:1px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s;position:relative}
+.thumb.active{border-color:var(--gold)}
+.thumb svg{width:26px;height:26px;stroke:var(--bordeaux);stroke-width:.6;fill:none;opacity:.5}
+.thumb .vid{position:absolute;width:22px;height:22px;background:rgba(26,22,20,.55);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.thumb .vid svg{width:9px;height:9px;fill:var(--bone);stroke:none;opacity:1;margin-left:1px}
+.main-img{aspect-ratio:4/5;background:linear-gradient(155deg,var(--mist),#e3d6c4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:zoom-in}
+.main-img .frame{position:absolute;inset:24px;border:1px solid rgba(201,162,75,.3)}
+.main-img svg.jewel{width:150px;height:150px;stroke:var(--bordeaux);stroke-width:.4;fill:none;opacity:.45;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.main-img:hover svg.jewel{transform:scale(1.15)}
+.main-img .zoom{position:absolute;bottom:18px;right:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:7px}
+.main-img .zoom svg{width:13px;height:13px;stroke:var(--ink);stroke-width:1.4;fill:none}
+
+/* BUY */
+.buy .vlabel{display:flex;align-items:center;gap:13px}
+.buy .vlabel::before{content:'';width:30px;height:1px;background:var(--gold)}
+.buy h1{font-size:clamp(34px,3.6vw,46px);margin:18px 0 18px}
+.rating{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-size:13px;color:#6b6055}
+.rating .s{color:var(--gold);letter-spacing:2px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.price-row .now{font-family:var(--disp);font-size:34px;font-weight:500;color:var(--bordeaux)}
+.price-row .was{font-family:var(--disp);font-size:19px;color:#a89a8a;text-decoration:line-through}
+.price-row .off{font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:5px 11px;font-weight:500;font-family:var(--sans)}
+.tax{font-size:12.5px;color:#8a7d6f;margin-bottom:26px}
+.divider{height:1px;background:var(--line);margin:26px 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 14px;font-size:12.5px;color:#5c5249}
+.badge svg{width:16px;height:16px;stroke:var(--gold);stroke-width:1.3;fill:none}
+.opt-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7d6f;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.opt-label a{color:var(--bordeaux);text-transform:none;letter-spacing:0;font-size:13px;cursor:pointer;border-bottom:1px solid var(--gold);font-family:var(--disp);font-style:italic}
+.sizes{display:flex;gap:10px;margin-bottom:28px}
+.size{min-width:50px;height:50px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .25s;font-family:var(--disp)}
+.size:hover{border-color:var(--gold)}
+.size.sel{border-color:var(--ink);background:var(--ink);color:var(--bone)}
+.actions{display:flex;gap:12px;margin-bottom:12px}
+.actions .btn{flex:1}
+.icon-btn{width:56px;height:56px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:19px;height:19px;stroke:var(--ink);stroke-width:1.4;fill:none}
+.icon-btn.liked svg{fill:var(--bordeaux);stroke:var(--bordeaux)}
+.buy-now{width:100%;margin-bottom:26px;background:var(--bordeaux);border-color:var(--bordeaux)}
+.buy-now:hover{background:transparent;color:var(--bordeaux)}
+.deliv{border:1px solid var(--line);background:var(--paper);padding:20px}
+.deliv-row{display:flex;gap:0;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.deliv-row input{flex:1;border:none;background:none;font-family:var(--sans);font-size:14px;outline:none}
+.deliv-row button{background:none;border:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bordeaux);cursor:pointer}
+.deliv-note{display:flex;align-items:center;gap:10px;font-size:13px;color:#5c5249;margin-bottom:9px}
+.deliv-note:last-child{margin-bottom:0}
+.deliv-note svg{width:17px;height:17px;stroke:var(--gold);stroke-width:1.3;fill:none;flex-shrink:0}
+
+/* BELOW */
+.detail{border-top:1px solid var(--line);padding:54px 0}
+.detail-grid{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.detail-grid .l .vlabel{display:flex;align-items:center;gap:13px}
+.detail-grid .l .vlabel::before{content:'';width:30px;height:1px;background:var(--gold)}
+.detail-grid .l h2{font-size:32px;margin-top:18px}
+.detail-grid .l h2 em{font-style:italic;color:var(--bordeaux)}
+.detail-grid .r p{font-size:15.5px;color:#5c5249;margin-bottom:16px;line-height:1.8;max-width:640px}
+.detail-grid .r p b{color:var(--ink);font-weight:500}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:8px}
+.spec div{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding-right:24px;font-size:14px}
+.spec div:nth-child(odd){padding-right:24px}
+.spec div:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.spec .k{color:#8a7d6f}.spec .v{color:var(--ink)}
+.care-list{list-style:none;max-width:640px}
+.care-list li{display:flex;gap:14px;padding:14px 0;font-size:14.5px;color:#5c5249;border-bottom:1px solid var(--line)}
+.care-list li .n{font-family:var(--disp);font-style:italic;color:var(--gold);font-size:14px}
+.rev-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rev-photo{aspect-ratio:1;background:linear-gradient(155deg,var(--mist),#e3d6c4);display:flex;align-items:center;justify-content:center}
+.rev-photo svg{width:30px;height:30px;stroke:var(--bordeaux);stroke-width:.6;fill:none;opacity:.4}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 24px}
+.pcard{cursor:pointer}
+.pcard .imgw{position:relative;overflow:hidden;background:var(--mist);aspect-ratio:4/5}
+.pcard .img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,var(--mist),#e3d6c4);transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.pcard:hover .img{transform:scale(1.04)}
+.pcard .img svg{width:58px;height:58px;stroke:var(--bordeaux);stroke-width:.6;fill:none;opacity:.4}
+.pcard .meta{padding:18px 2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pcard .meta h4{font-family:var(--sans);font-size:13.5px;font-weight:400;line-height:1.4}
+.pcard .meta .pr .now{font-family:var(--disp);font-size:17px;font-weight:500;color:var(--bordeaux)}
+.pcard .meta .pr .was{font-size:11.5px;color:#a89a8a;text-decoration:line-through;display:block;margin-top:1px;text-align:right}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(26,22,20,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bone);max-width:480px;width:100%;padding:40px}
+.modal .vlabel{color:var(--gold)}
+.modal h3{font-size:30px;margin:10px 0 6px}
+.modal .sub{font-size:13.5px;color:#8a7d6f;margin-bottom:24px}
+.size-table{width:100%;border-collapse:collapse;font-size:14px}
+.size-table th,.size-table td{padding:13px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.size-table th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6f;font-weight:500;font-family:var(--sans)}
+.size-table td{font-family:var(--disp)}
+.modal-close{position:absolute;top:24px;right:24px;background:none;border:none;font-size:28px;color:#8a7d6f;cursor:pointer;line-height:1}
+
+/* STICKY */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;background:var(--bone);border-top:1px solid var(--line);padding:12px 20px;display:none;gap:12px;z-index:150;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.sticky-bar.show{transform:translateY(0)}
+.sticky-bar .sb-p{display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.sticky-bar .sb-p b{font-family:var(--disp);font-size:18px;color:var(--bordeaux)}
+.sticky-bar .sb-p s{font-size:12px;color:#a89a8a}
+.sticky-bar .btn{flex:1;padding:14px}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--bone)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding:84px 0 56px}
+.foot-brand .nm{font-family:var(--disp);font-size:38px;font-weight:500}
+.foot-brand .tg{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.foot-brand p{font-size:14px;color:rgba(246,241,233,.6);margin:24px 0 0;max-width:300px;line-height:1.7}
+.foot-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:500;font-family:var(--sans)}
+.foot-col a{display:block;font-size:14px;margin-bottom:13px;color:rgba(246,241,233,.7);transition:color .25s}
+.foot-col a:hover{color:var(--bone)}
+.foot-bottom{display:flex;justify-content:space-between;padding:26px 0;border-top:1px solid rgba(246,241,233,.1);font-size:12px;color:rgba(246,241,233,.45);flex-wrap:wrap;gap:14px}
+.wa-fab{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--bordeaux);display:flex;align-items:center;justify-content:center;z-index:90;box-shadow:0 8px 28px -8px rgba(92,26,40,.6);transition:transform .3s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:26px;height:26px;stroke:var(--bone);stroke-width:1.5;fill:none}
+
+@media(max-width:980px){.pdp{grid-template-columns:1fr;gap:36px}.gallery{position:static}.detail-grid{grid-template-columns:1fr;gap:22px}.p-grid{grid-template-columns:repeat(2,1fr)}.rev-photos{grid-template-columns:repeat(2,1fr)}.foot-top{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:560px){.nav-links{display:none}.burger{display:flex}.gallery{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.thumb{width:64px}.spec{grid-template-columns:1fr}.spec div:nth-child(even){padding-left:0;border-left:none}.sticky-bar{display:flex}.wa-fab{bottom:84px}.foot-top{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="vlabel">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html">Contact</a></li>
+ </ul>
+</nav>
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza2-home.html" class="brand"><span class="nm">Kriza</span><span class="tg">Handcrafted Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-home.html#collections">Collections</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons">
+ <a href="kriza2-cart.html" class="cart-ic" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a>
+ </div>
+ </div>
+</header>
+
+<div class="wrap" id="main">
+ <div class="crumb"><a href="kriza2-home.html">Home</a> &nbsp;/&nbsp; <a href="kriza2-shop.html">Earrings</a> &nbsp;/&nbsp; Meenakari Jhumka</div>
+ <div class="pdp">
+ <div class="gallery">
+ <div class="thumbs" id="thumbs"></div>
+ <div class="main-img" id="mainImg">
+ <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&q=80" alt="Meenakari Jhumka Earrings, front view" id="heroImg" width="900" height="1125" fetchpriority="high">
+ <div class="frame"></div>
+ <div class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="11" y1="8.5" x2="11" y2="13.5"/><line x1="8.5" y1="11" x2="13.5" y2="11"/></svg>Tap to zoom</div>
+ </div>
+ </div>
+
+ <div class="buy">
+ <span class="vlabel">Handmade · Festive Edit</span>
+ <h1>Meenakari Jhumka Earrings</h1>
+ <div class="rating"><span class="s">★★★★★</span> 4.9 · 38 reviews</div>
+ <div class="price-row"><span class="now">₹899</span><span class="was">₹1,299</span><span class="off">Save 31%</span></div>
+ <div class="tax">Inclusive of all taxes · Free shipping over ₹999</div>
+ <div class="divider"></div>
+ <div class="badges">
+ <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Nickel-free &amp; hypoallergenic</span>
+ <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 .5-4 3.5 1.3 5L12 19l-4.3 3 1.3-5-4-3.5 5-.5z"/></svg>Hand-checked</span>
+ </div>
+ <div class="divider"></div>
+ <div class="opt-label">Drop Length <button type="button" id="sizeOpen" style="background:none;border:none;color:var(--bordeaux);font-family:var(--disp);font-style:italic;font-size:13px;cursor:pointer;border-bottom:1px solid var(--gold)">Size guide</button></div>
+ <div class="sizes" role="radiogroup" aria-label="Drop length"><button type="button" class="size" role="radio" aria-checked="false">S</button><button type="button" class="size sel" role="radio" aria-checked="true">M</button><button type="button" class="size" role="radio" aria-checked="false">L</button></div>
+ <div class="actions">
+ <button class="btn btn-line" id="addCart" type="button">Add to Cart</button>
+ <button type="button" class="icon-btn" id="wishBtn" aria-label="Add to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.6 9 1.8 5.5 5 5.2c2-.2 3.4 1 4 2.3.6-1.3 2-2.5 4-2.3 3.2.3 4.4 3.8 3 6.6C19.5 16.4 12 21 12 21z"/></svg></button>
+ <button type="button" class="icon-btn" aria-label="Share product"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8 11l8-5M8 13l8 5"/></svg></button>
+ </div>
+ <button class="btn buy-now" type="button" onclick="location.href='kriza2-cart.html'">Buy Now</button>
+ <div class="deliv">
+ <div class="deliv-row"><label for="pincode" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden">Pincode</label><input type="text" id="pincode" placeholder="Enter pincode to check delivery" maxlength="6" inputmode="numeric"><button type="button" id="pinCheck">Check</button></div>
+ <div class="deliv-note"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="6" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>Cash on Delivery available below ₹2,000</div>
+ <div class="deliv-note"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Easy 7-day returns on unused pieces</div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<div class="wrap">
+ <div class="detail">
+ <div class="detail-grid">
+ <div class="l"><span class="vlabel">The Piece</span><h2>About this <em>jhumka</em></h2></div>
+ <div class="r">
+ <p>A pair of jhumkas that does the most without trying too hard. Hand-painted meenakari work in deep festive tones, finished with a delicate pearl drop that catches the light as you move.</p>
+ <p>Light enough to wear all evening, rich enough to carry a whole look on its own.</p>
+ <div class="spec">
+ <div><span class="k">Material</span><span class="v">Gold-plated brass</span></div>
+ <div><span class="k">Finish</span><span class="v">Hand-painted enamel</span></div>
+ <div><span class="k">Drop length</span><span class="v">3.5 cm (M)</span></div>
+ <div><span class="k">Coating</span><span class="v">Anti-tarnish</span></div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="detail">
+ <div class="detail-grid">
+ <div class="l"><span class="vlabel">Pairs Well With</span><h2>Complete the <em>look</em></h2></div>
+ <div class="r"><div class="p-grid" id="styleGrid"></div></div>
+ </div>
+ </div>
+
+ <div class="detail">
+ <div class="detail-grid">
+ <div class="l"><span class="vlabel">Keep It Beautiful</span><h2>Care <em>notes</em></h2></div>
+ <div class="r"><ul class="care-list">
+ <li><span class="n">01</span>Keep away from water, perfume, and sweat</li>
+ <li><span class="n">02</span>Store in the pouch provided, away from other metal</li>
+ <li><span class="n">03</span>Wipe gently with a soft dry cloth after wear</li>
+ </ul></div>
+ </div>
+ </div>
+
+ <div class="detail">
+ <div class="detail-grid">
+ <div class="l"><span class="vlabel">Verified Reviews</span><h2>Worn &amp; <em>loved</em></h2><div class="rating" style="margin-top:18px"><span class="s">★★★★★</span> 4.9 from 38 reviews</div></div>
+ <div class="r"><div class="rev-photos">
+ <div class="rev-photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+ <div class="rev-photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+ <div class="rev-photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+ <div class="rev-photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+ </div></div>
+ </div>
+ </div>
+
+ <div class="detail" style="border-bottom:1px solid var(--line)">
+ <div class="detail-grid">
+ <div class="l"><span class="vlabel">You May Also Like</span><h2>More to <em>discover</em></h2></div>
+ <div class="r"><div class="p-grid" id="relGrid"></div></div>
+ </div>
+ </div>
+</div>
+
+<div class="modal-bg" id="sizeModal">
+ <div class="modal" style="position:relative">
+ <button class="modal-close" id="sizeClose">×</button>
+ <span class="vlabel">Reference</span>
+ <h3>Size Guide</h3>
+ <p class="sub">Drop length for these jhumkas. Not sure? Most customers choose Medium.</p>
+ <table class="size-table">
+ <tr><th>Size</th><th>Drop Length</th><th>Best For</th></tr>
+ <tr><td>S</td><td>2.5 cm</td><td>Subtle, everyday</td></tr>
+ <tr><td>M</td><td>3.5 cm</td><td>Most popular</td></tr>
+ <tr><td>L</td><td>4.5 cm</td><td>Statement, festive</td></tr>
+ </table>
+ </div>
+</div>
+
+<div class="sticky-bar" id="stickyBar">
+ <div class="sb-p"><b>₹899</b><s>₹1,299</s></div>
+ <button class="btn btn-line">Add to Cart</button>
+ <button class="btn">Buy Now</button>
+</div>
+
+<footer>
+ <div class="wrap">
+ <div class="foot-top">
+ <div class="foot-brand"><div class="nm">Kriza</div><div class="tg">Handcrafted Jewellery</div><p>Handcrafted &amp; imitation jewellery, made to be lived in, from festival mornings to ordinary Tuesdays.</p></div>
+ <div class="foot-col"><h5>Shop</h5><a href="kriza2-shop.html">Earrings</a><a href="kriza2-shop.html">Necklace Sets</a><a href="kriza2-shop.html">Bangles</a><a href="kriza2-shop.html">New Arrivals</a></div>
+ <div class="foot-col"><h5>Help</h5><a href="kriza2-contact.html">Shipping &amp; Delivery</a><a href="kriza2-contact.html">Returns</a><a href="kriza2-contact.html">Track Order</a><a href="kriza2-contact.html">FAQs</a></div>
+ <div class="foot-col"><h5>House</h5><a href="kriza2-about.html">Our Story</a><a href="kriza2-contact.html">Contact</a><a href="kriza2-contact.html">Privacy</a><a href="kriza2-contact.html">Terms</a></div>
+ </div>
+ <div class="foot-bottom"><span>© 2026 Kriza Handmade &amp; Imitation Jewellery · Ahmedabad, India</span></div>
+ </div>
+</footer>
+
+<a href="#" class="wa-fab" data-wa aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script src="assets/kriza2-common.js"></script>
+<script>
+const galleryImgs=[KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4,KRIZA_IMAGES.product];
+const alts=['Meenakari Jhumka, front view','Meenakari Jhumka, side angle','Meenakari Jhumka, detail','Meenakari Jhumka, worn','Meenakari Jhumka, packaging'];
+document.getElementById('thumbs').innerHTML=galleryImgs.map((src,i)=>`<button type="button" class="thumb${i===0?' active':''}" data-i="${i}" aria-label="View image ${i+1}"><img src="${src.replace('w=800','w=150')}" alt="" width="76" height="76"></button>`).join('');
+document.querySelectorAll('.thumb').forEach(t=>t.addEventListener('click',()=>{
+ const i=+t.dataset.i;document.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+ const img=document.getElementById('heroImg');img.src=galleryImgs[i];img.alt=alts[i];
+}));
+const style=[['Kundan Choker Set','1,799','2,499'],['Pearl Drop Necklace','1,199','1,699'],['Oxidized Bangles','649','949'],['Rose Gold Ring','399','599']];
+const rel=[['Temple Coin Necklace','1,499',''],['Beaded Anklet','499','749'],['Floral Stud Set','549','799'],['Antique Jhumka','999','1,399']];
+const pImgs=[KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4,KRIZA_IMAGES.product];
+function card(p,i){return `<a href="kriza2-product.html" class="pcard"><div class="imgw"><div class="img"><img src="${pImgs[i]}" alt="${p[0]}" loading="lazy" width="400" height="500"></div></div><div class="meta"><h4>${p[0]}</h4><div class="pr"><span class="now">₹${p[1]}</span>${p[2]?`<span class="was">₹${p[2]}</span>`:''}</div></div></a>`}
+document.getElementById('styleGrid').innerHTML=style.map((p,i)=>card(p,i)).join('');
+document.getElementById('relGrid').innerHTML=rel.map((p,i)=>card(p,i)).join('');
+document.querySelectorAll('.size').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.size').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});s.classList.add('sel');s.setAttribute('aria-checked','true')}));
+document.getElementById('wishBtn').addEventListener('click',function(){this.classList.toggle('liked')});
+const sm=document.getElementById('sizeModal');
+document.getElementById('sizeOpen').addEventListener('click',()=>{sm.classList.add('show');document.getElementById('sizeClose').focus()});
+document.getElementById('sizeClose').addEventListener('click',()=>sm.classList.remove('show'));
+sm.addEventListener('click',e=>{if(e.target===sm)sm.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sm.classList.contains('show'))sm.classList.remove('show')});
+document.getElementById('addCart').addEventListener('click',function(){const o=this.textContent;this.textContent='Added ✓';this.style.background='var(--ink)';this.style.color='var(--bone)';setTimeout(()=>{this.textContent=o;this.style.background='';this.style.color=''},1400)});
+document.getElementById('pinCheck').addEventListener('click',()=>{const p=document.getElementById('pincode').value.trim();alert(p.length===6?'Delivery in 4–7 days to '+p+'. COD available.':'Please enter a valid 6-digit pincode.')});
+const bar=document.getElementById('stickyBar'),gal=document.querySelector('.gallery');
+addEventListener('scroll',()=>{if(innerWidth>560)return;bar.classList.toggle('show',gal.getBoundingClientRect().bottom<60)});
+</script>
+</body>
+</html>

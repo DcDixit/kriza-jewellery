@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "rating": { "type": "rating" },
+        "price": { "type": "price" },
+        "low_stock": {
+          "type": "kriza_low_stock",
+          "settings": { "inventory_threshold": 5 }
+        },
+        "material": { "type": "kriza_material" },
+        "hypo": { "type": "kriza_hypoallergenic" },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": { "picker_type": "button", "swatch_shape": "circle" }
+        },
+        "size_guide": { "type": "kriza_size_guide" },
+        "quantity_selector": { "type": "quantity_selector" },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": { "show_dynamic_checkout": false, "show_gift_card_recipient": false }
+        },
+        "buy_now": { "type": "kriza_buy_now" },
+        "wishlist": { "type": "kriza_wishlist" },
+        "share": { "type": "share", "settings": { "share_label": "Share" } },
+        "delivery_cod": { "type": "kriza_delivery_cod" },
+        "description": { "type": "description" },
+        "care": { "type": "kriza_care" }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "low_stock",
+        "material",
+        "hypo",
+        "variant_picker",
+        "size_guide",
+        "quantity_selector",
+        "buy_buttons",
+        "buy_now",
+        "wishlist",
+        "share",
+        "delivery_cod",
+        "description",
+        "care"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": ["main", "related-products"]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | Kriza</title>
+<meta name="description" content="Review your Kriza cart and checkout securely. COD available, free shipping over ₹999.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kriza2-common.css">
+<style>
+:root{--ink:#1A1614;--bordeaux:#5C1A28;--gold:#C9A24B;--bone:#F6F1E9;--taupe:#D9C5B4;--mist:#EDE5D8;--paper:#FBF8F2;--line:#E0D4C2;--disp:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1320px;--gut:40px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bone);color:var(--ink);font-weight:300;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--disp);font-weight:400}
+.vlabel{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--bordeaux);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:18px 32px;background:var(--ink);color:var(--bone);cursor:pointer;transition:all .35s;border:1px solid var(--ink);width:100%}
+.btn:hover{background:transparent;color:var(--ink)}
+header{position:sticky;top:0;z-index:100;background:rgba(251,248,242,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand .nm{font-family:var(--disp);font-size:30px;font-weight:500}
+.brand .tg{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--bordeaux);margin-top:3px;display:block}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 0}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-8px;right:-9px;background:var(--bordeaux);color:var(--bone);font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-icons svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.3;fill:none}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{width:24px;height:1.5px;background:var(--ink);display:block}
+.stepper{display:flex;justify-content:center;gap:0;padding:40px 0 16px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:#a89a8a}
+.step .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.step.on{color:var(--bordeaux);font-weight:500}
+.step.on .n{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--bone)}
+.step-line{width:56px;height:1px;background:var(--line);margin:0 16px;align-self:center}
+.page-head{text-align:center;padding:16px 0 36px}
+.page-head h1{font-size:clamp(32px,4.5vw,48px)}
+.cart{display:grid;grid-template-columns:1fr 400px;gap:48px;padding-bottom:80px;align-items:start}
+.lines{border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:100px 1fr auto;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .thumb{width:100px;height:100px;background:var(--mist)}
+.line .info h4{font-size:15px;font-weight:400;margin-bottom:4px}
+.line .info .meta{font-size:13px;color:#8a7d6f;margin-bottom:10px}
+.qty{display:inline-flex;border:1px solid var(--line);overflow:hidden}
+.qty button{width:32px;height:32px;background:var(--paper);border:none;cursor:pointer;font-size:16px}
+.qty span{width:40px;text-align:center;font-size:14px;line-height:32px}
+.line .right{text-align:right}
+.line .right .p{font-family:var(--disp);font-size:18px;color:var(--bordeaux)}
+.line .right .rm{font-size:12px;color:#a89a8a;cursor:pointer;margin-top:10px;display:inline-block}
+.summary{background:var(--paper);border:1px solid var(--line);padding:32px;position:sticky;top:100px}
+.summary h3{font-size:26px;margin-bottom:20px}
+.srow{display:flex;justify-content:space-between;font-size:14px;color:#5c5249;padding:9px 0}
+.srow.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;font-size:18px}
+.srow.total b{font-family:var(--disp);color:var(--bordeaux);font-size:22px}
+.srow .free{color:#3f7d56}
+.promo{display:flex;gap:8px;margin:18px 0}
+.promo input{flex:1;padding:12px 14px;border:1px solid var(--line);background:var(--bone);font-family:var(--sans);font-size:14px;outline:none}
+.promo button{padding:12px 16px;background:none;border:1px solid var(--ink);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.trust-line{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:#8a7d6f;margin-top:16px}
+.checkout{display:none;padding-bottom:80px}
+.checkout.show{display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start}
+.co-block{background:var(--paper);border:1px solid var(--line);padding:28px;margin-bottom:22px}
+.co-block h3{font-size:22px;margin-bottom:18px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6f;margin-bottom:7px}
+.fld input{width:100%;padding:13px 15px;border:1px solid var(--line);background:var(--bone);font-family:var(--sans);font-size:14px;outline:none}
+.fld input:focus{border-color:var(--bordeaux)}
+.fld .err-msg{content:'Required'}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pay-opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:16px;margin-bottom:12px;cursor:pointer}
+.pay-opt.sel{border-color:var(--bordeaux);background:rgba(92,26,40,.04)}
+.pay-opt .radio{width:18px;height:18px;border-radius:50%;border:1px solid var(--taupe);flex-shrink:0;position:relative}
+.pay-opt.sel .radio{border-color:var(--bordeaux)}
+.pay-opt.sel .radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--bordeaux)}
+.back-cart{font-size:13px;color:#8a7d6f;cursor:pointer;margin-bottom:18px;display:inline-block}
+.empty-cart{text-align:center;padding:60px 0 100px}
+.empty-cart h2{font-size:32px;margin-bottom:12px}
+.empty-cart p{color:#6b6055;margin-bottom:28px}
+footer{background:var(--ink);color:var(--bone)}
+.foot-bottom{padding:26px 0;text-align:center;font-size:12px;color:rgba(246,241,233,.45)}
+@media(max-width:880px){.cart,.checkout.show{grid-template-columns:1fr}.summary{position:static}}
+@media(max-width:760px){:root{--gut:24px}.nav-links{display:none}.burger{display:flex}.frow{grid-template-columns:1fr}.step-line{width:28px;margin:0 8px}.wa-fab{bottom:84px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="vlabel">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html">Contact</a></li>
+ </ul>
+</nav>
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza2-home.html" class="brand"><span class="nm">Kriza</span><span class="tg">Handcrafted Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons"><a href="kriza2-cart.html" class="cart-ic" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge" id="cartCount">2</span></a></div>
+ </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <div class="stepper">
+ <div class="step on" id="s1"><span class="n">1</span>Cart</div><div class="step-line"></div>
+ <div class="step" id="s2"><span class="n">2</span>Checkout</div><div class="step-line"></div>
+ <div class="step" id="s3"><span class="n">3</span>Done</div>
+ </div>
+ <div id="cartView">
+ <div class="page-head"><h1>Your Cart</h1></div>
+ <div class="cart" id="cartLayout">
+ <div class="lines" id="lines"></div>
+ <aside class="summary">
+ <h3>Order Summary</h3>
+ <div id="shipBar" class="ship-bar" role="status"></div>
+ <div class="srow"><span>Subtotal</span><span id="sub">₹0</span></div>
+ <div class="srow"><span>Shipping</span><span class="free" id="ship">Free</span></div>
+ <div class="promo"><input type="text" placeholder="Promo code" id="promoIn"><button type="button" id="promoBtn">Apply</button></div>
+ <div class="srow total"><span>Total</span><b id="tot">₹0</b></div>
+ <button class="btn" id="toCheckout" type="button">Proceed to Checkout</button>
+ <div class="trust-line">Secure checkout · COD available</div>
+ </aside>
+ </div>
+ <div class="empty-cart" id="emptyCart" style="display:none">
+ <h2>Your cart is empty</h2>
+ <p>Explore our handcrafted collection and find something you love.</p>
+ <a href="kriza2-shop.html" class="btn" style="width:auto;display:inline-flex">Shop the Collection</a>
+ </div>
+ </div>
+ <div class="checkout" id="checkoutView">
+ <div class="co-form">
+ <span class="back-cart" id="backCart">← Back to cart</span>
+ <div class="co-block"><h3>Contact</h3>
+ <div class="fld"><label for="coEmail">Email</label><input type="email" id="coEmail" required placeholder="you@email.com"><span class="err-msg">Please enter a valid email</span></div>
+ <div class="fld"><label for="coPhone">Phone</label><input type="tel" id="coPhone" required placeholder="+91 98XXX XXXXX"><span class="err-msg">Please enter a valid phone number</span></div>
+ </div>
+ <div class="co-block"><h3>Shipping Address</h3>
+ <div class="frow"><div class="fld"><label for="coFn">First name</label><input type="text" id="coFn" required><span class="err-msg">Required</span></div><div class="fld"><label for="coLn">Last name</label><input type="text" id="coLn" required><span class="err-msg">Required</span></div></div>
+ <div class="fld"><label for="coAddr">Address</label><input type="text" id="coAddr" required placeholder="House no., street, area"><span class="err-msg">Required</span></div>
+ <div class="frow"><div class="fld"><label for="coCity">City</label><input type="text" id="coCity" required><span class="err-msg">Required</span></div><div class="fld"><label for="coPin">Pincode</label><input type="text" id="coPin" required maxlength="6"><span class="err-msg">Required</span></div></div>
+ </div>
+ <div class="co-block"><h3>Payment</h3>
+ <div class="pay-opt sel" data-pay="prepaid"><div class="radio"></div><div><div style="font-weight:500">Pay Online: save ₹50</div><div style="font-size:12px;color:#8a7d6f">UPI, cards, net banking via Razorpay</div></div></div>
+ <div class="pay-opt" data-pay="cod"><div class="radio"></div><div><div style="font-weight:500">Cash on Delivery</div><div style="font-size:12px;color:#8a7d6f">Pay when it arrives · up to ₹2,000</div></div></div>
+ </div>
+ </div>
+ <aside class="summary">
+ <h3>Order Summary</h3>
+ <div class="srow"><span id="coItems">2 items</span><span id="coSub">₹2,698</span></div>
+ <div class="srow"><span>Online discount</span><span class="free">−₹50</span></div>
+ <div class="srow"><span>Shipping</span><span class="free">Free</span></div>
+ <div class="srow total"><span>Total</span><b id="coTot">₹2,648</b></div>
+ <button class="btn" id="placeOrder" type="button">Place Order</button>
+ </aside>
+ </div>
+ <div id="doneView" style="display:none;text-align:center;padding:40px 0 100px">
+ <div style="width:80px;height:80px;border-radius:50%;background:var(--bordeaux);display:flex;align-items:center;justify-content:center;margin:0 auto 24px"><svg viewBox="0 0 24 24" style="width:36px;height:36px;stroke:#fff;stroke-width:2;fill:none"><path d="M5 13l4 4L19 7"/></svg></div>
+ <h1 style="font-size:40px;font-family:var(--disp)">Thank you!</h1>
+ <p style="color:#6b6055;margin:14px auto 0;max-width:440px">Your order <b>#KRZ2026</b> is confirmed. We'll WhatsApp you tracking details shortly.</p>
+ <a href="kriza2-shop.html" class="btn" style="width:auto;display:inline-flex;margin-top:30px">Continue Shopping</a>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><div class="foot-bottom">© 2026 Kriza Handmade &amp; Imitation Jewellery · Ahmedabad, India</div></div></footer>
+<script src="assets/kriza2-common.js"></script>
+<script>
+let cart=[{n:'Meenakari Jhumka Earrings',m:'Size M · Gold-plated',p:899,q:1,img:KRIZA_IMAGES.product},{n:'Kundan Choker Set',m:'Bridal Collection',p:1799,q:1,img:KRIZA_IMAGES.product2}];
+function inr(x){return '₹'+x.toLocaleString('en-IN')}
+function render(){
+ const lines=document.getElementById('lines'),layout=document.getElementById('cartLayout'),empty=document.getElementById('emptyCart');
+ if(!cart.length){layout.style.display='none';empty.style.display='block';document.getElementById('cartCount').textContent='0';return}
+ layout.style.display='grid';empty.style.display='none';
+ lines.innerHTML=cart.map((c,i)=>`<div class="line"><div class="thumb"><img src="${c.img}" alt="${c.n}" width="100" height="100"></div><div class="info"><h4>${c.n}</h4><div class="meta">${c.m}</div><div class="qty"><button type="button" onclick="chg(${i},-1)" aria-label="Decrease">−</button><span>${c.q}</span><button type="button" onclick="chg(${i},1)" aria-label="Increase">+</button></div></div><div class="right"><div class="p">${inr(c.p*c.q)}</div><span class="rm" onclick="rm(${i})">Remove</span></div></div>`).join('');
+ const sub=cart.reduce((s,c)=>s+c.p*c.q,0);
+ document.getElementById('sub').textContent=inr(sub);document.getElementById('tot').textContent=inr(sub);
+ document.getElementById('coSub').textContent=inr(sub);document.getElementById('coTot').textContent=inr(Math.max(0,sub-50));
+ document.getElementById('coItems').textContent=cart.reduce((s,c)=>s+c.q,0)+' items';
+ document.getElementById('cartCount').textContent=cart.reduce((s,c)=>s+c.q,0);
+ const bar=document.getElementById('shipBar');
+ if(bar){
+ const remaining=Math.max(KRIZA.freeShippingThreshold-sub,0);
+ const pct=Math.min((sub/KRIZA.freeShippingThreshold)*100,100);
+ if(sub>=KRIZA.freeShippingThreshold){bar.className='ship-bar ship-bar--ok';bar.innerHTML='You\'ve unlocked <strong>free shipping</strong>.<div class="ship-bar__track"><div class="ship-bar__fill" style="width:100%"></div></div>'}
+ else{bar.className='ship-bar';bar.innerHTML=`Add <strong>${inr(remaining)}</strong> more for free shipping.<div class="ship-bar__track"><div class="ship-bar__fill" style="width:${pct}%"></div></div>`}
+ }
+}
+function chg(i,d){cart[i].q=Math.max(1,cart[i].q+d);render()}
+function rm(i){cart.splice(i,1);render()}
+render();
+const cv=document.getElementById('cartView'),co=document.getElementById('checkoutView'),dv=document.getElementById('doneView');
+document.getElementById('toCheckout').addEventListener('click',()=>{if(!cart.length)return;cv.querySelector('.page-head').style.display='none';document.getElementById('cartLayout').style.display='none';co.classList.add('show');document.getElementById('s2').classList.add('on');scrollTo(0,0)});
+document.getElementById('backCart').addEventListener('click',()=>{co.classList.remove('show');cv.querySelector('.page-head').style.display='block';render();document.getElementById('s2').classList.remove('on');scrollTo(0,0)});
+document.querySelectorAll('.pay-opt').forEach(o=>o.addEventListener('click',()=>{document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel')}));
+document.getElementById('promoBtn').addEventListener('click',()=>{const v=document.getElementById('promoIn').value.trim().toUpperCase();if(v==='WELCOME10')alert('10% discount applied at checkout!')});
+document.getElementById('placeOrder').addEventListener('click',()=>{
+ let valid=true;
+ co.querySelectorAll('input[required]').forEach(f=>{const fld=f.closest('.fld');fld.classList.remove('error');if(!f.value.trim()){fld.classList.add('error');valid=false}});
+ const em=document.getElementById('coEmail'),ph=document.getElementById('coPhone');
+ if(em.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.closest('.fld').classList.add('error');valid=false}
+ if(!valid)return;
+ co.classList.remove('show');co.style.display='none';cv.style.display='none';dv.style.display='block';document.getElementById('s3').classList.add('on');scrollTo(0,0);
+});
+</script>
+</body>
+</html>

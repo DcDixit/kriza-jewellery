@@ -1,0 +1,15 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+-%}
+<form method="post" action="{{ routes.cart_add_url }}" class="kriza-buy-now-form" {{ block.shopify_attributes }}>
+  <input type="hidden" name="id" value="{{ variant.id }}">
+  <input type="hidden" name="quantity" value="1">
+  <button
+    type="submit"
+    name="checkout"
+    class="kriza-btn kriza-btn--secondary button--full-width"
+    {% unless variant.available %}disabled{% endunless %}
+  >
+    {{ block.settings.button_label | default: 'Buy it now' }}
+  </button>
+</form>

@@ -1,0 +1,12 @@
+{% comment %}
+  Low stock indicator — only renders when inventory is at or below threshold.
+{% endcomment %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign threshold = block.settings.inventory_threshold | default: 5
+-%}
+{%- if variant.inventory_management == 'shopify' and variant.inventory_quantity > 0 and variant.inventory_quantity <= threshold -%}
+  <p class="kriza-low-stock" {{ block.shopify_attributes }} id="KrizaLowStock-{{ section.id }}">
+    {{ 'kriza.product.low_stock' | t: count: variant.inventory_quantity }}
+  </p>
+{%- endif -%}

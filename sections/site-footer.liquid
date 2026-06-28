@@ -1,0 +1,192 @@
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="kriza-footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="kriza-footer__columns">
+      <div class="kriza-footer__column">
+        <div class="kriza-footer__brand-name">{{ shop.name }}</div>
+        {%- if section.settings.brand_tagline != blank -%}
+          <div class="kriza-footer__brand-tag">{{ section.settings.brand_tagline }}</div>
+        {%- endif -%}
+        {%- if section.settings.brand_description != blank -%}
+          <p class="kriza-footer__brand-text">{{ section.settings.brand_description }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="kriza-footer__column">
+        <h3 class="kriza-footer__heading">{{ section.settings.shop_heading | default: 'Shop' }}</h3>
+        <ul class="kriza-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'shop_link' -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}">{{ block.settings.label }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="kriza-footer__column">
+        <h3 class="kriza-footer__heading">{{ section.settings.help_heading | default: 'Help' }}</h3>
+        <ul class="kriza-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'help_link' -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}">{{ block.settings.label }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="kriza-footer__column">
+        <h3 class="kriza-footer__heading">{{ section.settings.company_heading | default: 'Company' }}</h3>
+        <ul class="kriza-footer__links">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'company_link' -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.link }}">{{ block.settings.label }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="kriza-footer__column">
+        {%- if section.settings.newsletter_enable -%}
+          <h3 class="kriza-footer__heading">{{ section.settings.newsletter_heading }}</h3>
+          {% form 'customer', class: 'newsletter-form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="kriza-newsletter-inline">
+              <input type="email" name="contact[email]" placeholder="{{ 'newsletter.label' | t }}" aria-label="{{ 'newsletter.label' | t }}" required>
+              <button type="submit" class="kriza-btn kriza-btn--primary" name="commit">{{ 'newsletter.button_label' | t }}</button>
+            </div>
+          {% endform %}
+        {%- endif -%}
+        {%- if section.settings.show_social -%}
+          <div style="margin-top: 16px;">
+            {% render 'social-icons', class: 'footer__list-social' %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="kriza-footer__trust">
+      {%- if section.settings.trust_secure -%}
+        <span class="kriza-footer__trust-item">🔒 {{ section.settings.trust_secure_text | default: 'Secure payment' }}</span>
+      {%- endif -%}
+      {%- if section.settings.trust_cod -%}
+        <span class="kriza-footer__trust-item">💵 {{ section.settings.trust_cod_text | default: 'COD available' }}</span>
+      {%- endif -%}
+      {%- if section.settings.trust_returns -%}
+        <span class="kriza-footer__trust-item">↩ {{ section.settings.trust_returns_text | default: 'Easy 7-day returns' }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="kriza-footer__bottom">
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright_text }}</small>
+      {%- if section.settings.show_policy -%}
+        <ul class="policies list-unstyled" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 8px;">
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <li><small><a href="{{ policy.url }}">{{ policy.title | escape }}</a></small></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Site footer",
+  "tag": "footer",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "brand_tagline", "label": "Brand tagline", "default": "Handcrafted Jewellery" },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "Handcrafted & imitation jewellery, made to be lived in — from festival mornings to ordinary Tuesdays."
+    },
+    { "type": "text", "id": "shop_heading", "label": "Shop column heading", "default": "Shop" },
+    { "type": "text", "id": "help_heading", "label": "Help column heading", "default": "Help" },
+    { "type": "text", "id": "company_heading", "label": "Company column heading", "default": "Company" },
+    { "type": "checkbox", "id": "newsletter_enable", "label": "Show newsletter", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Stay in touch" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true },
+    { "type": "checkbox", "id": "trust_secure", "label": "Show secure payment badge", "default": true },
+    { "type": "text", "id": "trust_secure_text", "label": "Secure payment text", "default": "Secure payment" },
+    { "type": "checkbox", "id": "trust_cod", "label": "Show COD badge", "default": true },
+    { "type": "text", "id": "trust_cod_text", "label": "COD text", "default": "COD available" },
+    { "type": "checkbox", "id": "trust_returns", "label": "Show returns badge", "default": true },
+    { "type": "text", "id": "trust_returns_text", "label": "Returns text", "default": "Easy 7-day returns" },
+    { "type": "text", "id": "copyright_text", "label": "Copyright note", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_policy", "label": "Show policy links", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 8, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 8, "unit": "px", "label": "Padding bottom", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "shop_link",
+      "name": "Shop link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Earrings" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "help_link",
+      "name": "Help link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shipping" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "company_link",
+      "name": "Company link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "About" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Site footer",
+      "blocks": [
+        { "type": "shop_link", "settings": { "label": "Earrings" } },
+        { "type": "shop_link", "settings": { "label": "Necklace Sets" } },
+        { "type": "shop_link", "settings": { "label": "Rings" } },
+        { "type": "shop_link", "settings": { "label": "German Silver (Imitation)" } },
+        { "type": "shop_link", "settings": { "label": "New Arrivals" } },
+        { "type": "help_link", "settings": { "label": "Shipping" } },
+        { "type": "help_link", "settings": { "label": "Returns" } },
+        { "type": "help_link", "settings": { "label": "FAQ" } },
+        { "type": "help_link", "settings": { "label": "Track Order" } },
+        { "type": "company_link", "settings": { "label": "About Us" } },
+        { "type": "company_link", "settings": { "label": "Contact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,103 @@
+{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-craft section-{{ section.id }}-padding">
+  <div class="kriza-craft__art">
+    {%- if section.settings.video_url != blank -%}
+      <deferred-media class="deferred-media">
+        <template>
+          {%- if section.settings.video_url.type == 'youtube' -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?enablejsapi=1"
+              title="{{ section.settings.heading | escape }}"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+            ></iframe>
+          {%- else -%}
+            <iframe
+              src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}"
+              title="{{ section.settings.heading | escape }}"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+            ></iframe>
+          {%- endif -%}
+        </template>
+        <button class="deferred-media__poster" type="button" aria-label="Play video">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 900
+              | image_tag: loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading, widths: '400, 600, 900'
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </button>
+      </deferred-media>
+    {%- elsif section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 900
+        | image_tag: loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading, widths: '400, 600, 900'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    <div class="kriza-craft__frame" aria-hidden="true"></div>
+  </div>
+  <div class="kriza-craft__text kriza-reveal">
+    {%- if section.settings.label != blank -%}
+      <span class="kriza-vlabel">{{ section.settings.label }}</span>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="h1">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link }}" class="kriza-btn kriza-btn--bone" style="margin-top: 14px; align-self: flex-start;">
+        {{ section.settings.button_label }}
+        <span class="kriza-btn__arrow" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Craftsmanship story",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "video_url", "id": "video_url", "label": "Video URL", "accept": ["youtube", "vimeo"] },
+    { "type": "text", "id": "label", "label": "Section label", "default": "The Hands Behind Each Piece" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "Made slowly,<br>the way it <em>should</em> be" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>From the first sketch to the final polish, each design passes through careful hands. Enamel tones chosen by eye, every stone set with intention.</p><p>It's slower this way. We think that's exactly the point.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Read Our Story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 8, "unit": "px", "label": "Padding top", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 8, "unit": "px", "label": "Padding bottom", "default": 0 }
+  ],
+  "presets": [{ "name": "Craftsmanship story" }]
+}
+{% endschema %}

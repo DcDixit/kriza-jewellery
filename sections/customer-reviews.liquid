@@ -1,0 +1,89 @@
+{{ 'kriza-brand.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="kriza-section kriza-reviews section-{{ section.id }}-padding">
+  <div class="page-width">
+    <div class="kriza-sec-intro kriza-reveal">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <span class="kriza-vlabel">{{ section.settings.label }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h1">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.description != blank -%}
+        <p class="kriza-sec-intro__text">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+    <div class="kriza-rev-grid kriza-reveal">
+      {%- for block in section.blocks -%}
+        <article class="kriza-review-card" {{ block.shopify_attributes }}>
+          <div class="kriza-stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..block.settings.rating) -%}★{%- endfor -%}
+          </div>
+          <blockquote>"{{ block.settings.quote }}"</blockquote>
+          <p class="kriza-review__who">
+            <strong>{{ block.settings.name }}</strong>
+            {%- if block.settings.city != blank %} — {{ block.settings.city }}{% endif -%}
+          </p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label", "default": "In Their Words" },
+    { "type": "html", "id": "heading", "label": "Heading", "default": "Worn &amp; <em>loved</em>" },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "4.9 average across 380+ verified reviews from customers across India."
+    },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 8, "unit": "px", "label": "Padding bottom", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Star rating" },
+        { "type": "textarea", "id": "quote", "label": "Review text", "default": "Beautiful jewellery and fast delivery!" },
+        { "type": "text", "id": "name", "label": "Customer name", "default": "Priya S." },
+        { "type": "text", "id": "city", "label": "City", "default": "Mumbai" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review", "settings": { "quote": "Wore the jhumkas to my sister's wedding and three people asked where they were from.", "name": "Ananya R.", "city": "Ahmedabad" } },
+        { "type": "review", "settings": { "quote": "Very sensitive ears, and these didn't irritate at all. Finally a brand I trust for daily wear.", "name": "Meera K.", "city": "Pune" } },
+        { "type": "review", "settings": { "quote": "The packaging felt like a gift. You can tell someone actually cares about each order.", "name": "Sneha T.", "city": "Jaipur" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
