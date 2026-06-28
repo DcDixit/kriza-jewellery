@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story | Kriza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6B1F2A;--rose:#B98B73;--ivory:#FAF6F0;--blush:#E8D5C4;--charcoal:#2B2521;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1240px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--charcoal);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.narrow{max-width:760px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.btn{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:15px 34px;border:1px solid var(--maroon);background:var(--maroon);color:var(--ivory);cursor:pointer;transition:all .25s;border-radius:2px}
+.btn:hover{background:transparent;color:var(--maroon)}
+.btn-ghost{background:transparent;color:var(--maroon)}
+.btn-ghost:hover{background:var(--maroon);color:var(--ivory)}
+header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--maroon)}
+.logo span{font-size:11px;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rose);display:block;line-height:1;margin-top:-2px;font-weight:400}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--maroon);transition:width .25s}
+.nav-links a:hover::after,.nav-links a.on::after{width:100%}
+.nav-icons{display:flex;gap:22px;align-items:center}
+.nav-icons svg{width:21px;height:21px;stroke:var(--charcoal);stroke-width:1.4;fill:none;cursor:pointer}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-8px;background:var(--maroon);color:var(--ivory);font-size:10px;font-weight:600;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:1.5px;background:var(--charcoal)}
+/* HERO */
+.about-hero{background:linear-gradient(105deg,#7d2733,#6B1F2A 55%,#8a5a48);color:var(--ivory);text-align:center;padding:90px 24px}
+.about-hero .eyebrow{color:var(--blush)}
+.about-hero h1{font-size:clamp(40px,5.5vw,68px);margin:16px 0 0;color:#fdf8f2}
+.about-hero p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.3vw,26px);color:var(--blush);margin-top:12px}
+/* STORY */
+.story{padding:80px 0}
+.story .eyebrow{text-align:center;display:block;margin-bottom:14px}
+.story h2{font-size:clamp(28px,3.6vw,42px);text-align:center;margin-bottom:30px}
+.story p{font-size:16.5px;color:#5c5249;margin-bottom:20px;line-height:1.8}
+.story p .lead{font-family:var(--serif);font-size:22px;color:var(--maroon);font-style:italic}
+.pullquote{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);color:var(--maroon);text-align:center;line-height:1.3;margin:50px auto;max-width:680px;font-weight:500}
+.pullquote::before,.pullquote::after{content:'"'}
+/* MISSION VISION */
+.mv{background:#fff;padding:76px 0}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:920px;margin:0 auto}
+.mv-card{text-align:center;padding:36px 30px;border:1px solid var(--blush);border-radius:3px}
+.mv-card svg{width:40px;height:40px;stroke:var(--rose);stroke-width:1.2;fill:none;margin-bottom:16px}
+.mv-card h3{font-size:24px;margin-bottom:12px}
+.mv-card p{font-size:15px;color:#6b6058}
+/* VALUES */
+.values{padding:80px 0;text-align:center}
+.values .eyebrow{display:block;margin-bottom:14px}
+.values h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:48px}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.val svg{width:38px;height:38px;stroke:var(--maroon);stroke-width:1.2;fill:none;margin-bottom:16px}
+.val h4{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:10px}
+.val p{font-size:14.5px;color:#6b6058}
+/* CRAFT STRIP */
+.craft{background:var(--maroon);color:var(--ivory);padding:80px 0}
+.craft-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.craft-art{aspect-ratio:4/3;border-radius:3px;background:linear-gradient(140deg,#3d3530,#6b5d54);display:flex;align-items:center;justify-content:center}
+.craft-art .play{width:64px;height:64px;border-radius:50%;background:rgba(250,246,240,.92);display:flex;align-items:center;justify-content:center}
+.craft-art .play svg{width:24px;height:24px;fill:var(--maroon);margin-left:4px}
+.craft-txt .eyebrow{color:var(--blush)}
+.craft-txt h2{font-size:clamp(28px,3.4vw,40px);color:#fdf8f2;margin:14px 0 18px}
+.craft-txt p{color:rgba(253,248,242,.82);font-size:15.5px;margin-bottom:16px}
+/* CTA */
+.cta{text-align:center;padding:84px 24px}
+.cta h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.cta p{color:#6b6058;margin-bottom:28px}
+footer{background:var(--charcoal);color:#cdc3ba}
+.foot-main{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
+.foot-main .logo{color:var(--ivory)}
+.foot-col h5{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);margin-bottom:18px;font-weight:600}
+.foot-col a{display:block;font-size:14px;margin-bottom:11px;color:#a99e95;transition:color .2s}
+.foot-col a:hover{color:var(--blush)}
+.foot-about p{font-size:14px;color:#a99e95;margin:14px 0 0;max-width:280px}
+.foot-bottom{border-top:1px solid rgba(205,195,186,.16);padding:22px 0;text-align:center;font-size:12.5px;color:#8a7f76}
+@media(max-width:880px){.mv-grid,.craft-in{grid-template-columns:1fr;gap:30px}.val-grid{grid-template-columns:1fr;gap:30px}.foot-main{grid-template-columns:1fr 1fr;gap:34px}}
+@media(max-width:640px){.nav-links{display:none}.burger{display:flex}.foot-main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+ <div class="burger"><span></span><span></span><span></span></div>
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza-home.html">Home</a></li>
+ <li><a href="kriza-shop.html">Shop</a></li>
+ <li><a href="kriza-home.html#collections">Collections</a></li>
+ <li><a href="kriza-about.html" class="on">About</a></li>
+ <li><a href="kriza-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons">
+ <a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></a>
+ <a><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.6 9 1.8 5.5 5 5.2c2-.2 3.4 1 4 2.3.6-1.3 2-2.5 4-2.3 3.2.3 4.4 3.8 3 6.6C19.5 16.4 12 21 12 21z"/></svg></a>
+ <a class="cart-ic" href="kriza-cart.html"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a>
+ </div>
+ </div>
+</header>
+
+<section class="about-hero">
+ <span class="eyebrow">Our Story</span>
+ <h1>Made by Hand, Made to be Worn</h1>
+ <p>"Crafted to be Worn, Not Saved"</p>
+</section>
+
+<section class="story"><div class="narrow">
+ <span class="eyebrow">How Kriza Began</span>
+ <h2>A small idea, shaped by hand</h2>
+ <p><span class="lead">Kriza began with a simple belief, that beautiful jewellery shouldn't be reserved for special occasions or special budgets.</span></p>
+ <p>For years we noticed the same gap: on one side, mass-produced imitation jewellery that looked it, flat, lifeless, gone in a season. On the other, fine jewellery so precious it stayed locked away, worn twice a year and feared the rest of the time. Neither felt like the jewellery real life actually asks for.</p>
+ <p>So we started making the thing in between. Pieces crafted with the detail and care of fine jewellery, but priced and built to be worn often, to the office, to a festival, to a friend's wedding, to an ordinary Tuesday that deserves a little shine.</p>
+ <div class="pullquote">Jewellery is meant to be lived in, not saved for someday.</div>
+ <p>Every Kriza piece is shaped, set, and checked by hand before it reaches you. We're a small team that still treats each order like it matters, because to the person opening that little pouch, it does.</p>
+</div></section>
+
+<section class="mv"><div class="wrap">
+ <div class="mv-grid">
+ <div class="mv-card">
+ <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+ <h3>Our Mission</h3>
+ <p>To make handcrafted, beautifully designed jewellery accessible and affordable, without compromising on quality or detail.</p>
+ </div>
+ <div class="mv-card">
+ <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+ <h3>Our Vision</h3>
+ <p>To become a name trusted for craftsmanship, authenticity, and designs that feel personal, jewellery you reach for, not jewellery you keep away.</p>
+ </div>
+ </div>
+</div></section>
+
+<section class="values"><div class="wrap">
+ <span class="eyebrow">What We Stand For</span>
+ <h2>The Kriza Promise</h2>
+ <div class="val-grid">
+ <div class="val">
+ <svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 .5-4 3.5 1.3 5L12 19l-4.3 3 1.3-5-4-3.5 5-.5z"/></svg>
+ <h4>Handcrafted with Care</h4>
+ <p>Every piece is shaped and inspected by hand. Nothing leaves us until it's right.</p>
+ </div>
+ <div class="val">
+ <svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+ <h4>Kind to Your Skin</h4>
+ <p>Nickel-free, hypoallergenic-tested, anti-tarnish coated. Made for daily, comfortable wear.</p>
+ </div>
+ <div class="val">
+ <svg viewBox="0 0 24 24"><path d="M12 2v20M6 7h9a3 3 0 0 1 0 6H7m0 0h10"/></svg>
+ <h4>Honest Pricing</h4>
+ <p>Designed to look fine, priced to wear often. No inflated tags, no hidden costs.</p>
+ </div>
+ </div>
+</div></section>
+
+<section class="craft"><div class="wrap craft-in">
+ <div class="craft-art"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+ <div class="craft-txt">
+ <span class="eyebrow">The Hands Behind Every Piece</span>
+ <h2>Made slowly, the way it should be</h2>
+ <p>From the first sketch to the final polish, each design passes through careful hands. We choose enamel tones by eye, set every stone with intention, and check each finish before it's packed.</p>
+ <p>It's slower this way. We think that's exactly the point.</p>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <h2>Find a piece that feels like you</h2>
+ <p>Explore the collection, handcrafted, affordable, made to be worn.</p>
+ <a href="kriza-shop.html" class="btn">Shop the Collection</a>
+</div></section>
+
+<footer>
+ <div class="wrap">
+ <div class="foot-main">
+ <div class="foot-about">
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <p>Handcrafted &amp; imitation jewellery, made to be lived in, from festival mornings to ordinary Tuesdays.</p>
+ </div>
+ <div class="foot-col"><h5>Shop</h5><a href="kriza-shop.html">Earrings</a><a href="kriza-shop.html">Necklace Sets</a><a href="kriza-shop.html">Bangles</a><a href="kriza-shop.html">New Arrivals</a></div>
+ <div class="foot-col"><h5>Help</h5><a href="kriza-contact.html">Shipping &amp; Delivery</a><a href="kriza-contact.html">Returns &amp; Refunds</a><a href="kriza-contact.html">Track Order</a><a href="kriza-contact.html">FAQs</a></div>
+ <div class="foot-col"><h5>Company</h5><a href="kriza-about.html">About Us</a><a href="kriza-about.html">Our Story</a><a href="kriza-contact.html">Contact</a><a href="kriza-contact.html">Privacy Policy</a></div>
+ </div>
+ <div class="foot-bottom">© 2026 Kriza Handmade &amp; Imitation Jewellery · Made with care in Ahmedabad, India</div>
+ </div>
+</footer>
+<script>
+// nav burger placeholder for parity
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; FAQs | Kriza</title>
+<meta name="description" content="Contact Kriza for order help, sizing questions, or returns. WhatsApp replies within hours. Shipping, COD, returns &amp; care FAQs answered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kriza2-common.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How long will delivery take?","acceptedAnswer":{"@type":"Answer","text":"Orders are dispatched within 1–2 working days and typically arrive in 4–7 days across India."}},
+{"@type":"Question","name":"Is Cash on Delivery available?","acceptedAnswer":{"@type":"Answer","text":"Yes, COD is available on orders up to ₹2,000 with a small handling fee."}},
+{"@type":"Question","name":"What is your return policy?","acceptedAnswer":{"@type":"Answer","text":"Easy 7-day returns on unused items in original packaging."}}
+]}
+</script>
+<style>
+:root{--ink:#1A1614;--bordeaux:#5C1A28;--gold:#C9A24B;--bone:#F6F1E9;--taupe:#D9C5B4;--paper:#FBF8F2;--line:#E0D4C2;--disp:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1320px;--gut:40px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bone);color:var(--ink);font-weight:300;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--disp);font-weight:400}
+.vlabel{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--bordeaux);font-weight:500}
+.btn{display:inline-flex;align-items:center;font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:17px 32px;background:var(--ink);color:var(--bone);border:1px solid var(--ink);cursor:pointer;transition:all .35s}
+.btn:hover{background:transparent;color:var(--ink)}
+header{position:sticky;top:0;z-index:100;background:rgba(251,248,242,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand .nm{font-family:var(--disp);font-size:30px;font-weight:500}
+.brand .tg{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--bordeaux);margin-top:3px;display:block}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 0}
+.nav-links a.on{color:var(--bordeaux)}
+.nav-icons svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.3;fill:none}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-8px;right:-9px;background:var(--bordeaux);color:var(--bone);font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{width:24px;height:1.5px;background:var(--ink);display:block}
+.page-head{padding:56px 0 40px;text-align:center}
+.page-head h1{font-size:clamp(36px,5vw,56px);margin-top:12px}
+.page-head p{color:#6b6055;margin-top:12px;font-size:15px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:80px;align-items:start}
+.c-form{background:var(--paper);border:1px solid var(--line);padding:36px}
+.c-form h2{font-size:28px;margin-bottom:6px}
+.c-form .sub{font-size:14px;color:#8a7d6f;margin-bottom:24px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a7d6f;margin-bottom:7px}
+.fld input,.fld textarea,.fld select{width:100%;padding:13px 15px;border:1px solid var(--line);background:var(--bone);font-family:var(--sans);font-size:14px;outline:none;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--bordeaux)}
+.c-form .btn{width:100%;justify-content:center;margin-top:8px}
+.c-info{display:flex;flex-direction:column;gap:20px}
+.c-card{background:var(--paper);border:1px solid var(--line);padding:24px;display:flex;gap:16px}
+.c-card svg{width:24px;height:24px;stroke:var(--bordeaux);stroke-width:1.3;fill:none;flex-shrink:0;margin-top:2px}
+.c-card h4{font-size:14px;font-weight:500;margin-bottom:4px}
+.c-card p{font-size:14px;color:#6b6055;line-height:1.6}
+.c-card a{color:var(--bordeaux);border-bottom:1px solid var(--gold)}
+.wa-card{background:var(--bordeaux);color:var(--bone);border-color:var(--bordeaux)}
+.wa-card svg{stroke:var(--taupe)}
+.wa-card h4{color:var(--bone)}
+.wa-card p{color:rgba(246,241,233,.82)}
+.wa-card a{color:var(--taupe);border-color:var(--taupe)}
+.faq-sec{background:var(--paper);border-block:1px solid var(--line);padding:80px 0}
+.faq-head{text-align:center;margin-bottom:40px}
+.faq-head h2{font-size:clamp(30px,4vw,48px);margin-top:14px}
+.faq-cats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.faq-cat{font-size:13px;padding:10px 20px;border:1px solid var(--line);background:none;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.faq-cat.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.faq-wrap{max-width:780px;margin:0 auto}
+.faq-group{display:none}.faq-group.show{display:block}
+.faq{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:24px 0;font-family:var(--disp);font-size:22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--ink)}
+.faq-q .ic{color:var(--gold);font-family:var(--sans);font-size:22px;transition:transform .25s}
+.faq.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 0 24px;color:#6b6055;font-size:15px;line-height:1.75}
+.still{text-align:center;padding:72px 24px}
+.still h2{font-size:clamp(26px,3.5vw,40px);margin-bottom:10px}
+.still p{color:#6b6055;margin-bottom:24px}
+footer{background:var(--ink);color:var(--bone)}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding:72px 0 48px}
+.foot-brand .nm{font-family:var(--disp);font-size:38px}
+.foot-brand .tg{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.foot-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.foot-col a{display:block;font-size:14px;margin-bottom:13px;color:rgba(246,241,233,.7)}
+.foot-bottom{padding:26px 0;border-top:1px solid rgba(246,241,233,.1);font-size:12px;color:rgba(246,241,233,.45);text-align:center}
+.wa-fab{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--bordeaux);display:flex;align-items:center;justify-content:center;z-index:90}
+.wa-fab svg{width:26px;height:26px;fill:var(--bone);stroke:none}
+@media(max-width:880px){.contact{grid-template-columns:1fr;gap:32px}.foot-top{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){:root{--gut:24px}.nav-links{display:none}.burger{display:flex}.foot-top{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="vlabel">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html" class="on">Contact</a></li>
+ </ul>
+</nav>
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza2-home.html" class="brand"><span class="nm">Kriza</span><span class="tg">Handcrafted Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza2-home.html">Home</a></li>
+ <li><a href="kriza2-shop.html">Shop</a></li>
+ <li><a href="kriza2-about.html">About</a></li>
+ <li><a href="kriza2-contact.html" class="on">Contact</a></li>
+ </ul>
+ <div class="nav-icons"><a href="kriza2-cart.html" class="cart-ic" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a></div>
+ </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <div class="page-head">
+ <span class="vlabel">Get in Touch</span>
+ <h1>We'd Love to Hear From You</h1>
+ <p>Questions about an order, a piece, or sizing? We usually reply within a few hours.</p>
+ </div>
+ <div class="contact">
+ <form class="c-form contact-form" novalidate>
+ <h2>Send us a message</h2>
+ <p class="sub">Fill this in and we'll get back to you by email.</p>
+ <div class="fld"><label for="cName">Name</label><input type="text" id="cName" name="name" required placeholder="Your name"><span class="err-msg">Please enter your name</span></div>
+ <div class="fld"><label for="cEmail">Email</label><input type="email" id="cEmail" name="email" required placeholder="you@email.com"><span class="err-msg">Please enter a valid email</span></div>
+ <div class="fld"><label for="cTopic">Topic</label><select id="cTopic" name="topic"><option>General enquiry</option><option>Order status</option><option>Returns &amp; refunds</option><option>Product / sizing</option></select></div>
+ <div class="fld"><label for="cMsg">Message</label><textarea id="cMsg" name="message" rows="4" required placeholder="How can we help?"></textarea><span class="err-msg">Please enter a message</span></div>
+ <button class="btn" type="submit">Send Message</button>
+ </form>
+ <div class="c-info">
+ <div class="c-card wa-card">
+ <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8 8 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8 8 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" stroke="var(--taupe)" fill="none"/></svg>
+ <div><h4>Chat on WhatsApp</h4><p>Fastest way to reach us, sizing, orders, or COD confirmation. <a href="#" data-wa="Hi Kriza! I need help with my order.">Message us →</a></p></div>
+ </div>
+ <div class="c-card">
+ <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+ <div><h4>Email</h4><p><a href="mailto:hello@kriza.in">hello@kriza.in</a><br>We reply within 24 hours, Mon–Sat.</p></div>
+ </div>
+ <div class="c-card">
+ <svg viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+ <div><h4>Studio</h4><p>Ahmedabad, Gujarat, India<br>By appointment only.</p></div>
+ </div>
+ <div class="c-card">
+ <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+ <div><h4>Support Hours</h4><p>Monday – Saturday<br>10:00 AM – 7:00 PM IST</p></div>
+ </div>
+ </div>
+ </div>
+</div>
+<section class="faq-sec">
+ <div class="wrap">
+ <div class="faq-head"><span class="vlabel">Good to Know</span><h2>Frequently Asked Questions</h2></div>
+ <div class="faq-cats">
+ <button class="faq-cat on" type="button" data-g="orders">Orders &amp; Shipping</button>
+ <button class="faq-cat" type="button" data-g="returns">Returns</button>
+ <button class="faq-cat" type="button" data-g="product">Product &amp; Care</button>
+ <button class="faq-cat" type="button" data-g="payment">Payment</button>
+ </div>
+ <div class="faq-wrap">
+ <div class="faq-group show" data-g="orders">
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">How long will delivery take?<span class="ic">+</span></button><div class="faq-a"><p>Orders are dispatched within 1–2 working days and typically arrive in 4–7 days across India. You'll receive a tracking link by SMS, email, and WhatsApp.</p></div></div>
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">Do you offer free shipping?<span class="ic">+</span></button><div class="faq-a"><p>Yes, shipping is free on all prepaid orders above ₹999. A small flat fee applies below that, shown clearly at checkout.</p></div></div>
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">How do I track my order?<span class="ic">+</span></button><div class="faq-a"><p>Once dispatched, you'll get a tracking link via SMS, email, and WhatsApp. You can also message us on WhatsApp with your order number.</p></div></div>
+ </div>
+ <div class="faq-group" data-g="returns">
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">What is your return policy?<span class="ic">+</span></button><div class="faq-a"><p>Easy 7-day returns on unused items in original packaging. Reach out within 7 days of delivery and we'll guide you through it.</p></div></div>
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">My item arrived damaged: what do I do?<span class="ic">+</span></button><div class="faq-a"><p>Share an unboxing video and photo on WhatsApp within 48 hours of delivery, and we'll arrange a replacement or refund right away.</p></div></div>
+ </div>
+ <div class="faq-group" data-g="product">
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">Will it tarnish or irritate my skin?<span class="ic">+</span></button><div class="faq-a"><p>Our pieces are nickel-free and anti-tarnish coated. Keep them away from water and perfume, store in the pouch provided.</p></div></div>
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">How should I care for my jewellery?<span class="ic">+</span></button><div class="faq-a"><p>Avoid contact with water, perfume, and sweat. Store each piece in its pouch and wipe gently with a soft dry cloth after wearing.</p></div></div>
+ </div>
+ <div class="faq-group" data-g="payment">
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">Is Cash on Delivery available?<span class="ic">+</span></button><div class="faq-a"><p>Yes, COD is available on orders up to ₹2,000, with a small ₹50 handling fee. For higher-value pieces we ask for a small advance.</p></div></div>
+ <div class="faq"><button class="faq-q" type="button" aria-expanded="false">Are my payment details safe?<span class="ic">+</span></button><div class="faq-a"><p>All online payments are processed securely through Razorpay with bank-grade encryption. We never store your card details.</p></div></div>
+ </div>
+ </div>
+ </div>
+</section>
+<section class="still"><div class="wrap">
+ <h2>Still have a question?</h2>
+ <p>Our team is happy to help, reach out and we'll get back to you quickly.</p>
+ <a href="#" class="btn" data-wa="Hi Kriza! I have a question.">Message Us on WhatsApp</a>
+</section>
+</main>
+<footer><div class="wrap">
+ <div class="foot-top">
+ <div class="foot-brand"><div class="nm">Kriza</div><div class="tg">Handcrafted Jewellery</div></div>
+ <div class="foot-col"><h5>Shop</h5><a href="kriza2-shop.html">Earrings</a><a href="kriza2-shop.html">Necklaces</a></div>
+ <div class="foot-col"><h5>Help</h5><a href="kriza2-contact.html">Shipping</a><a href="kriza2-contact.html">Returns</a></div>
+ <div class="foot-col"><h5>House</h5><a href="kriza2-about.html">Our Story</a><a href="kriza2-contact.html">Contact</a></div>
+ </div>
+ <div class="foot-bottom">© 2026 Kriza Handmade &amp; Imitation Jewellery · Ahmedabad, India</div>
+</div></footer>
+<a href="#" class="wa-fab" data-wa aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="assets/kriza2-common.js"></script>
+<script>
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+ const f=b.parentElement,a=f.querySelector('.faq-a'),open=f.classList.contains('open');
+ f.closest('.faq-group').querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false');x.querySelector('.faq-a').style.maxHeight=null});
+ if(!open){f.classList.add('open');b.setAttribute('aria-expanded','true');a.style.maxHeight=a.scrollHeight+'px'}
+}));
+document.querySelectorAll('.faq-cat').forEach(c=>c.addEventListener('click',()=>{
+ document.querySelectorAll('.faq-cat').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ document.querySelectorAll('.faq-group').forEach(g=>g.classList.toggle('show',g.dataset.g===c.dataset.g));
+}));
+</script>
+</body>
+</html>

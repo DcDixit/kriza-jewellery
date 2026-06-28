@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | Kriza</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/kriza-common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#6B1F2A;--rose:#B98B73;--ivory:#FAF6F0;--blush:#E8D5C4;--charcoal:#2B2521;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--maxw:1240px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--ivory);color:var(--charcoal);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.btn{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:16px 34px;border:1px solid var(--maroon);background:var(--maroon);color:var(--ivory);cursor:pointer;transition:all .25s;border-radius:2px;text-align:center}
+.btn:hover{background:transparent;color:var(--maroon)}
+.btn-ghost{background:transparent;color:var(--maroon)}
+.btn-ghost:hover{background:var(--maroon);color:var(--ivory)}
+header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--maroon)}
+.logo span{font-size:11px;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rose);display:block;line-height:1;margin-top:-2px;font-weight:400}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--maroon);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-icons{display:flex;gap:22px;align-items:center}
+.nav-icons svg{width:21px;height:21px;stroke:var(--charcoal);stroke-width:1.4;fill:none;cursor:pointer}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-8px;background:var(--maroon);color:var(--ivory);font-size:10px;font-weight:600;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:1.5px;background:var(--charcoal)}
+/* STEPPER */
+.stepper{display:flex;justify-content:center;gap:0;padding:40px 0 10px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:#a99c92;letter-spacing:.04em}
+.step .n{width:26px;height:26px;border-radius:50%;border:1px solid #cbbdb3;display:flex;align-items:center;justify-content:center;font-size:12px}
+.step.on{color:var(--maroon);font-weight:500}
+.step.on .n{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.step-line{width:60px;height:1px;background:#cbbdb3;margin:0 18px}
+.page-head{text-align:center;padding:14px 0 36px}
+.page-head h1{font-size:clamp(32px,4.5vw,46px)}
+/* CART LAYOUT */
+.cart{display:grid;grid-template-columns:1fr 380px;gap:48px;padding:0 0 80px;align-items:start}
+.lines{border-top:1px solid var(--blush)}
+.line{display:grid;grid-template-columns:96px 1fr auto;gap:20px;padding:24px 0;border-bottom:1px solid var(--blush);align-items:center}
+.line .thumb{width:96px;height:96px;border-radius:3px;background:linear-gradient(145deg,var(--blush),#f3e7da);display:flex;align-items:center;justify-content:center}
+.line .thumb svg{width:38px;height:38px;stroke:var(--rose);stroke-width:1;fill:none;opacity:.6}
+.line .info h4{font-family:var(--sans);font-size:15px;font-weight:500;margin-bottom:4px}
+.line .info .meta{font-size:13px;color:#8a7d73;margin-bottom:10px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--blush);border-radius:2px;overflow:hidden}
+.qty button{width:30px;height:30px;background:#fff;border:none;cursor:pointer;font-size:16px;color:var(--charcoal);transition:background .2s}
+.qty button:hover{background:var(--blush)}
+.qty span{width:38px;text-align:center;font-size:14px}
+.line .right{text-align:right}
+.line .right .p{font-size:15px;font-weight:600;color:var(--maroon);font-family:var(--sans)}
+.line .right .rm{font-size:12px;color:#a99c92;cursor:pointer;margin-top:10px;display:inline-block;border-bottom:1px solid transparent;transition:all .2s}
+.line .right .rm:hover{color:var(--maroon);border-color:var(--rose)}
+/* SUMMARY */
+.summary{background:#fff;border:1px solid var(--blush);border-radius:3px;padding:30px;position:sticky;top:96px}
+.summary h3{font-size:24px;margin-bottom:20px}
+.srow{display:flex;justify-content:space-between;font-size:14px;color:#5c5249;padding:9px 0}
+.srow.total{border-top:1px solid var(--blush);margin-top:8px;padding-top:16px;font-size:18px;color:var(--charcoal);font-weight:500}
+.srow.total b{color:var(--maroon);font-family:var(--sans);font-weight:600}
+.srow .free{color:#3f7d56}
+.promo{display:flex;gap:8px;margin:18px 0}
+.promo input{flex:1;padding:11px 14px;border:1px solid var(--blush);border-radius:2px;font-family:var(--sans);font-size:13.5px;outline:none}
+.promo input:focus{border-color:var(--maroon)}
+.promo button{padding:11px 16px;background:none;border:1px solid var(--maroon);color:var(--maroon);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;cursor:pointer}
+.promo button:hover{background:var(--maroon);color:#fff}
+.summary .btn{width:100%;margin-top:8px}
+.trust-line{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:#8a7d73;margin-top:16px}
+.trust-line svg{width:15px;height:15px;stroke:var(--rose);stroke-width:1.5;fill:none}
+.pay-icons{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pay-icons span{font-size:10px;letter-spacing:.04em;border:1px solid var(--blush);border-radius:3px;padding:4px 8px;color:#8a7d73}
+/* CHECKOUT (hidden first) */
+.checkout{display:none;padding:0 0 80px}
+.checkout.show{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.co-form h3{font-size:22px;margin:0 0 18px}
+.co-block{background:#fff;border:1px solid var(--blush);border-radius:3px;padding:26px 28px;margin-bottom:22px}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a7d73;margin-bottom:7px}
+.fld input{width:100%;padding:13px 15px;border:1px solid var(--blush);background:var(--ivory);border-radius:2px;font-family:var(--sans);font-size:14px;outline:none}
+.fld input:focus{border-color:var(--maroon)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pay-opt{display:flex;align-items:center;gap:12px;border:1px solid var(--blush);border-radius:3px;padding:16px;margin-bottom:12px;cursor:pointer;transition:border-color .2s}
+.pay-opt.sel{border-color:var(--maroon);background:#fdf6f2}
+.pay-opt .radio{width:18px;height:18px;border-radius:50%;border:1px solid var(--rose);flex-shrink:0;position:relative}
+.pay-opt.sel .radio{border-color:var(--maroon)}
+.pay-opt.sel .radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--maroon)}
+.pay-opt .t{font-size:14px;font-weight:500}
+.pay-opt .d{font-size:12.5px;color:#8a7d73}
+.cod-note{font-size:12.5px;color:#9c4453;background:#f7eee8;border-radius:2px;padding:10px 13px;margin-top:4px}
+.back-cart{font-size:13px;color:#8a7d73;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:18px}
+.back-cart:hover{color:var(--maroon)}
+footer{background:var(--charcoal);color:#cdc3ba;margin-top:20px}
+.foot-bottom{padding:26px 0;text-align:center;font-size:12.5px;color:#8a7f76}
+@media(max-width:880px){.cart,.checkout.show{grid-template-columns:1fr;gap:30px}.summary{position:static}}
+@media(max-width:640px){.nav-links{display:none}.burger{display:flex}.frow{grid-template-columns:1fr}.step-line{width:30px;margin:0 8px}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="eyebrow">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links"><li><a href="kriza-home.html">Home</a></li><li><a href="kriza-shop.html">Shop</a></li><li><a href="kriza-about.html">About</a></li><li><a href="kriza-contact.html">Contact</a></li></ul>
+</nav>
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza-home.html">Home</a></li>
+ <li><a href="kriza-shop.html">Shop</a></li>
+ <li><a href="kriza-home.html#collections">Collections</a></li>
+ <li><a href="kriza-about.html">About</a></li>
+ <li><a href="kriza-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons">
+ <a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></a>
+ <a class="cart-ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a>
+ </div>
+ </div>
+</header>
+
+<div class="wrap" id="main">
+ <div class="stepper">
+ <div class="step on" id="s1"><span class="n">1</span>Cart</div>
+ <div class="step-line"></div>
+ <div class="step" id="s2"><span class="n">2</span>Checkout</div>
+ <div class="step-line"></div>
+ <div class="step" id="s3"><span class="n">3</span>Done</div>
+ </div>
+
+ <!-- CART VIEW -->
+ <div id="cartView">
+ <div class="page-head"><h1>Your Cart</h1></div>
+ <div class="cart">
+ <div class="lines" id="lines"></div>
+ <aside class="summary">
+ <h3>Order Summary</h3>
+ <div class="srow"><span>Subtotal</span><span id="sub">₹2,698</span></div>
+ <div class="srow"><span>Shipping</span><span class="free">Free</span></div>
+ <div class="srow"><span>Estimated tax</span><span>Included</span></div>
+ <div class="promo"><input type="text" placeholder="Promo code (try WELCOME10)"><button>Apply</button></div>
+ <div class="srow total"><span>Total</span><b id="tot">₹2,698</b></div>
+ <button class="btn" id="toCheckout">Proceed to Checkout</button>
+ <div class="trust-line"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Secure checkout · COD available</div>
+ <div class="pay-icons"><span>UPI</span><span>Cards</span><span>NetBanking</span><span>Wallets</span><span>COD</span></div>
+ </aside>
+ </div>
+ </div>
+
+ <!-- CHECKOUT VIEW -->
+ <div class="checkout" id="checkoutView">
+ <div class="co-form">
+ <span class="back-cart" id="backCart">‹ Back to cart</span>
+ <div class="co-block">
+ <h3>Contact</h3>
+ <div class="fld"><label for="coEmail">Email</label><input type="email" id="coEmail" required placeholder="you@email.com"><span class="err-msg">Required</span></div>
+ <div class="fld"><label for="coPhone">Phone</label><input type="tel" id="coPhone" required placeholder="+91"><span class="err-msg">Required</span></div>
+ </div>
+ <div class="co-block">
+ <h3>Shipping Address</h3>
+ <div class="frow"><div class="fld"><label for="coFn">First name</label><input type="text" id="coFn" required><span class="err-msg">Required</span></div><div class="fld"><label for="coLn">Last name</label><input type="text" id="coLn" required><span class="err-msg">Required</span></div></div>
+ <div class="fld"><label for="coAddr">Address</label><input type="text" id="coAddr" required placeholder="House no., street, area"><span class="err-msg">Required</span></div>
+ <div class="frow"><div class="fld"><label for="coCity">City</label><input type="text" id="coCity" required><span class="err-msg">Required</span></div><div class="fld"><label for="coPin">Pincode</label><input type="text" id="coPin" required maxlength="6"><span class="err-msg">Required</span></div></div>
+ </div>
+ <div class="co-block">
+ <h3>Payment</h3>
+ <div class="pay-opt sel" data-pay="prepaid"><div class="radio"></div><div><div class="t">Pay Online: save ₹50</div><div class="d">UPI, cards, net banking, wallets via Razorpay</div></div></div>
+ <div class="pay-opt" data-pay="cod"><div class="radio"></div><div style="flex:1"><div class="t">Cash on Delivery</div><div class="d">Pay when it arrives</div></div></div>
+ <div class="cod-note" id="codNote" style="display:none">COD available on orders up to ₹2,000. A ₹50 handling fee applies. We'll send a WhatsApp message to confirm before dispatch.</div>
+ </div>
+ </div>
+ <aside class="summary">
+ <h3>Order Summary</h3>
+ <div class="srow"><span>2 items</span><span>₹2,698</span></div>
+ <div class="srow"><span>Online discount</span><span class="free">−₹50</span></div>
+ <div class="srow"><span>Shipping</span><span class="free">Free</span></div>
+ <div class="srow total"><span>Total</span><b>₹2,648</b></div>
+ <button class="btn" id="placeOrder">Place Order</button>
+ <div class="trust-line"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>256-bit secure payment</div>
+ </aside>
+ </div>
+
+ <!-- CONFIRMATION -->
+ <div id="doneView" style="display:none;text-align:center;padding:40px 0 100px">
+ <div style="width:84px;height:84px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;margin:0 auto 24px"><svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:#fff;stroke-width:2;fill:none"><path d="M5 13l4 4L19 7"/></svg></div>
+ <h1 style="font-size:40px">Thank you!</h1>
+ <p style="color:#6b6058;margin:14px auto 0;max-width:440px">Your order <b>#KRZ2026</b> is confirmed. We'll send a WhatsApp message shortly with tracking details. Every piece is checked by hand before it ships.</p>
+ <a href="kriza-shop.html" class="btn btn-ghost" style="margin-top:30px">Continue Shopping</a>
+ </div>
+</div>
+
+<footer><div class="wrap"><div class="foot-bottom">© 2026 Kriza Handmade &amp; Imitation Jewellery · Made with care in Ahmedabad, India</div></div></footer>
+
+<script src="assets/kriza-common.js"></script>
+<script>
+const jewel='<svg viewBox="0 0 24 24"><path d="M6 3h12l3 5-9 13L3 8z"/><path d="M3 8h18M9 3L7.5 8 12 21M15 3l1.5 5L12 21"/></svg>';
+let cart=[{n:'Meenakari Jhumka Earrings',m:'Size M · Gold-plated',p:899,q:1},{n:'Kundan Choker Set',m:'Bridal Collection',p:1799,q:1}];
+function inr(x){return '₹'+x.toLocaleString('en-IN')}
+function render(){
+ document.getElementById('lines').innerHTML=cart.map((c,i)=>`
+ <div class="line">
+ <div class="thumb">${jewel}</div>
+ <div class="info"><h4>${c.n}</h4><div class="meta">${c.m}</div>
+ <div class="qty"><button onclick="chg(${i},-1)">−</button><span>${c.q}</span><button onclick="chg(${i},1)">+</button></div>
+ </div>
+ <div class="right"><div class="p">${inr(c.p*c.q)}</div><span class="rm" onclick="rm(${i})">Remove</span></div>
+ </div>`).join('');
+ const sub=cart.reduce((s,c)=>s+c.p*c.q,0);
+ document.getElementById('sub').textContent=inr(sub);
+ document.getElementById('tot').textContent=inr(sub);
+}
+function chg(i,d){cart[i].q=Math.max(1,cart[i].q+d);render()}
+function rm(i){cart.splice(i,1);render()}
+render();
+const cv=document.getElementById('cartView'),co=document.getElementById('checkoutView'),dv=document.getElementById('doneView');
+const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+document.getElementById('toCheckout').addEventListener('click',()=>{cv.style.display='none';co.classList.add('show');s2.classList.add('on');window.scrollTo(0,0)});
+document.getElementById('backCart').addEventListener('click',()=>{co.classList.remove('show');cv.style.display='block';s2.classList.remove('on');window.scrollTo(0,0)});
+document.querySelectorAll('.pay-opt').forEach(o=>o.addEventListener('click',()=>{
+ document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
+ document.getElementById('codNote').style.display=o.dataset.pay==='cod'?'block':'none';
+}));
+document.getElementById('placeOrder').addEventListener('click',()=>{
+ let valid=true;
+ co.querySelectorAll('input[required]').forEach(f=>{const fld=f.closest('.fld');fld?.classList.remove('error');if(!f.value.trim()){fld?.classList.add('error');valid=false}});
+ if(!valid)return;
+ co.classList.remove('show');co.style.display='none';dv.style.display='block';s3.classList.add('on');window.scrollTo(0,0)
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kriza | Handcrafted & Imitation Jewellery</title>
+<meta name="description" content="Shop handcrafted imitation jewellery from Kriza, earrings, necklaces, bridal sets &amp; more. Nickel-free, COD across India, free shipping over ₹999.">
+<link rel="stylesheet" href="assets/kriza-common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --maroon:#6B1F2A;
+ --rose:#B98B73;
+ --ivory:#FAF6F0;
+ --blush:#E8D5C4;
+ --charcoal:#2B2521;
+ --serif:'Cormorant Garamond',Georgia,serif;
+ --sans:'Inter',system-ui,sans-serif;
+ --maxw:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--charcoal);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.btn{display:inline-block;font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:15px 34px;border:1px solid var(--maroon);background:var(--maroon);color:var(--ivory);cursor:pointer;transition:all .25s ease;border-radius:2px}
+.btn:hover{background:transparent;color:var(--maroon)}
+.btn-ghost{background:transparent;color:var(--maroon)}
+.btn-ghost:hover{background:var(--maroon);color:var(--ivory)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--maroon);letter-spacing:.02em}
+.logo span{font-size:11px;font-family:var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rose);display:block;line-height:1;margin-top:-2px;font-weight:400}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--maroon);transition:width .25s ease}
+.nav-links a:hover::after{width:100%}
+.nav-icons{display:flex;gap:22px;align-items:center}
+.nav-icons svg{width:21px;height:21px;stroke:var(--charcoal);stroke-width:1.4;fill:none;cursor:pointer;transition:stroke .2s}
+.nav-icons a:hover svg{stroke:var(--maroon)}
+.cart-ic{position:relative}
+.cart-badge{position:absolute;top:-7px;right:-8px;background:var(--maroon);color:var(--ivory);font-size:10px;font-weight:600;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{width:24px;height:1.5px;background:var(--charcoal);display:block;transition:transform .25s,opacity .25s}
+
+/* HERO */
+.hero{position:relative;min-height:84vh;display:flex;align-items:center;background:linear-gradient(105deg,#7d2733 0%,#6B1F2A 45%,#8a5a48 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,rgba(185,139,115,.45),transparent 55%);pointer-events:none}
+.hero-art{position:absolute;right:0;top:0;bottom:0;width:46%;display:flex;align-items:center;justify-content:center;opacity:.9}
+.hero-art .ring{position:absolute;border:1.5px solid rgba(232,213,196,.45);border-radius:50%}
+.hero-inner{position:relative;z-index:2;color:var(--ivory);max-width:620px;padding:60px 0}
+.hero .eyebrow{color:var(--blush)}
+.hero h1{font-size:clamp(44px,6vw,80px);margin:18px 0 0;font-weight:500;color:#fdf8f2}
+.hero .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--blush);margin-top:10px}
+.hero p.sub{font-size:16px;font-weight:300;color:rgba(253,248,242,.85);margin:26px 0 36px;max-width:440px}
+.hero .btn{background:var(--ivory);color:var(--maroon);border-color:var(--ivory)}
+.hero .btn:hover{background:transparent;color:var(--ivory)}
+
+/* SECTION SHELL */
+section.blk{padding:88px 0}
+.sec-head{text-align:center;max-width:560px;margin:0 auto 52px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);margin-top:10px}
+.sec-head p{color:#7a6f66;font-size:15px;margin-top:12px}
+
+/* FEATURED COLLECTIONS */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat-card{position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;color:#fff}
+.feat-card .g{position:absolute;inset:0;transition:transform .5s ease}
+.feat-card:hover .g{transform:scale(1.06)}
+.feat-card .lbl{position:relative;z-index:2;padding:22px;width:100%;background:linear-gradient(to top,rgba(43,37,33,.6),transparent)}
+.feat-card .lbl span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.feat-card .lbl h3{font-size:24px;color:#fff;margin-top:2px}
+.g1{background:linear-gradient(135deg,#6B1F2A,#9c4453)}
+.g2{background:linear-gradient(135deg,#8a5a48,#B98B73)}
+.g3{background:linear-gradient(135deg,#3d3530,#6b5d54)}
+.g4{background:linear-gradient(135deg,#B98B73,#E8D5C4)}
+
+/* PRODUCT CARD (shared) */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pcard{cursor:pointer;transition:transform .25s ease}
+.pcard:hover{transform:translateY(-5px)}
+.pcard .img{aspect-ratio:1;border-radius:3px;background:linear-gradient(145deg,var(--blush),#f3e7da);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px}
+.pcard .img svg{width:54px;height:54px;stroke:var(--rose);stroke-width:1;fill:none;opacity:.6}
+.pcard .img .tag{position:absolute;top:10px;left:10px;background:var(--maroon);color:#fff;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:2px}
+.pcard:hover .img{box-shadow:0 12px 28px -14px rgba(107,31,42,.4)}
+.pcard h4{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.01em}
+.pcard .price{margin-top:5px;font-size:14px}
+.pcard .price b{font-weight:600;color:var(--maroon)}
+.pcard .price s{color:#a99c92;font-weight:300;margin-left:6px;font-size:13px}
+
+/* CATEGORIES */
+.cat-row{display:flex;justify-content:center;gap:42px;flex-wrap:wrap}
+.cat{text-align:center;cursor:pointer}
+.cat .circ{width:118px;height:118px;border-radius:50%;background:#fff;border:1px solid var(--blush);display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:all .25s ease}
+.cat:hover .circ{border-color:var(--maroon);transform:translateY(-4px)}
+.cat .circ svg{width:44px;height:44px;stroke:var(--maroon);stroke-width:1;fill:none}
+.cat span{font-size:13px;letter-spacing:.06em;font-weight:400}
+
+/* WHY / TRUST */
+.why{background:var(--maroon);color:var(--ivory)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+.why-item{text-align:center}
+.why-item svg{width:38px;height:38px;stroke:var(--blush);stroke-width:1.2;fill:none;margin-bottom:16px}
+.why-item h4{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:8px;color:#fdf8f2}
+.why-item p{font-size:13.5px;color:rgba(253,248,242,.72);font-weight:300}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border:1px solid var(--blush);border-radius:3px;padding:32px 28px}
+.stars{color:var(--rose);letter-spacing:3px;font-size:15px;margin-bottom:14px}
+.rev p{font-family:var(--serif);font-size:18px;font-style:italic;line-height:1.5;color:var(--charcoal);margin-bottom:18px}
+.rev .who{font-size:13px;font-weight:500}
+.rev .who span{color:#8a7d73;font-weight:300}
+
+/* CRAFT */
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.craft-art{aspect-ratio:4/3;border-radius:3px;background:linear-gradient(140deg,#3d3530,#6b5d54);position:relative;display:flex;align-items:center;justify-content:center}
+.craft-art .play{width:66px;height:66px;border-radius:50%;background:rgba(250,246,240,.92);display:flex;align-items:center;justify-content:center}
+.craft-art .play svg{width:24px;height:24px;fill:var(--maroon);margin-left:4px}
+.craft h2{font-size:clamp(28px,3.6vw,40px);margin:14px 0 18px}
+.craft p{color:#6b6058;font-size:15.5px;margin-bottom:16px}
+
+/* FESTIVAL BANNER */
+.fest{background:linear-gradient(115deg,#8a5a48,#B98B73);color:#fff;text-align:center;border-radius:3px;padding:64px 24px;position:relative;overflow:hidden}
+.fest .eyebrow{color:rgba(255,255,255,.8)}
+.fest h2{font-size:clamp(30px,4vw,46px);color:#fff;margin:12px 0 22px}
+.fest .btn{background:#fff;color:var(--maroon);border-color:#fff}
+.fest .btn:hover{background:transparent;color:#fff}
+
+/* INSTAGRAM */
+.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ig-grid .ig{aspect-ratio:1;border-radius:3px;background:linear-gradient(145deg,var(--blush),#efe0d2);cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center}
+.ig-grid .ig:hover{opacity:.82}
+.ig-grid .ig svg{width:26px;height:26px;stroke:var(--rose);stroke-width:1.2;fill:none;opacity:.7}
+
+/* NEWSLETTER */
+.news{background:var(--blush);text-align:center;border-radius:3px;padding:60px 24px}
+.news h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 6px}
+.news p{color:#6b6058;margin-bottom:26px}
+.news-form{display:flex;max-width:440px;margin:0 auto;gap:10px}
+.news-form input{flex:1;padding:14px 18px;border:1px solid var(--rose);background:var(--ivory);font-family:var(--sans);font-size:14px;border-radius:2px;outline:none}
+.news-form input:focus{border-color:var(--maroon)}
+
+/* FAQ */
+.faq-wrap{max-width:760px;margin:0 auto}
+.faq{border-bottom:1px solid var(--blush)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;font-family:var(--serif);font-size:21px;color:var(--charcoal);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq-q .ic{font-family:var(--sans);font-size:24px;color:var(--rose);transition:transform .25s;flex-shrink:0}
+.faq.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-a p{padding:0 0 22px;color:#6b6058;font-size:15px}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:#cdc3ba}
+.foot-trust{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid rgba(205,195,186,.16)}
+.foot-trust div{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.04em}
+.foot-trust svg{width:20px;height:20px;stroke:var(--rose);stroke-width:1.4;fill:none}
+.foot-main{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px;padding:56px 0 40px}
+.foot-main .logo{color:var(--ivory)}
+.foot-col h5{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory);margin-bottom:18px;font-weight:600}
+.foot-col a{display:block;font-size:14px;margin-bottom:11px;color:#a99e95;transition:color .2s}
+.foot-col a:hover{color:var(--blush)}
+.foot-about p{font-size:14px;color:#a99e95;margin:14px 0 18px;max-width:280px}
+.foot-social{display:flex;gap:14px}
+.foot-social svg{width:20px;height:20px;stroke:#a99e95;stroke-width:1.4;fill:none;cursor:pointer;transition:stroke .2s}
+.foot-social svg:hover{stroke:var(--blush)}
+.foot-bottom{border-top:1px solid rgba(205,195,186,.16);padding:22px 0;text-align:center;font-size:12.5px;color:#8a7f76}
+
+@media(max-width:980px){
+ .feat-grid{grid-template-columns:repeat(2,1fr)}
+ .prod-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+ .rev-grid{grid-template-columns:1fr}
+ .craft{grid-template-columns:1fr;gap:30px}
+ .ig-grid{grid-template-columns:repeat(3,1fr)}
+ .foot-main{grid-template-columns:1fr 1fr;gap:34px}
+ .hero-art{display:none}
+}
+@media(max-width:640px){
+ .nav-links{display:none}
+ .burger{display:flex}
+ .feat-grid{grid-template-columns:1fr 1fr}
+ .cat-row{gap:24px}
+ .cat .circ{width:92px;height:92px}
+ .foot-main{grid-template-columns:1fr}
+ .foot-trust{gap:20px}
+ section.blk{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="nav-overlay" id="navOverlay"></div>
+<nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+ <div class="nav-drawer-head"><span class="eyebrow">Menu</span><button class="nav-drawer-close" id="navClose" aria-label="Close menu">×</button></div>
+ <ul class="nav-drawer-links">
+ <li><a href="kriza-home.html" class="on">Home</a></li>
+ <li><a href="kriza-shop.html">Shop</a></li>
+ <li><a href="kriza-home.html#collections">Collections</a></li>
+ <li><a href="kriza-about.html">About</a></li>
+ <li><a href="kriza-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-drawer-foot">Questions? <a href="#" data-wa>WhatsApp us</a></div>
+</nav>
+
+<!-- HEADER -->
+<header>
+ <div class="wrap nav">
+ <button class="burger" type="button"><span></span><span></span><span></span></button>
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <ul class="nav-links">
+ <li><a href="kriza-home.html">Home</a></li>
+ <li><a href="kriza-shop.html">Shop</a></li>
+ <li><a href="#collections">Collections</a></li>
+ <li><a href="kriza-about.html">About</a></li>
+ <li><a href="kriza-contact.html">Contact</a></li>
+ </ul>
+ <div class="nav-icons">
+ <a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></a>
+ <a><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.6 9 1.8 5.5 5 5.2c2-.2 3.4 1 4 2.3.6-1.3 2-2.5 4-2.3 3.2.3 4.4 3.8 3 6.6C19.5 16.4 12 21 12 21z"/></svg></a>
+ <a class="cart-ic" href="kriza-cart.html"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="cart-badge">2</span></a>
+ </div>
+ </div>
+</header>
+
+<!-- HERO -->
+<main id="main">
+<section class="hero">
+ <div class="hero-art">
+ <div class="ring" style="width:340px;height:340px"></div>
+ <div class="ring" style="width:480px;height:480px"></div>
+ <div class="ring" style="width:620px;height:620px"></div>
+ </div>
+ <div class="wrap">
+ <div class="hero-inner">
+ <span class="eyebrow">New Festive Edit · 2026</span>
+ <h1>Handcrafted Elegance,<br>Made for Every Story</h1>
+ <div class="tagline">"Crafted to be Worn, Not Saved"</div>
+ <p class="sub">Imitation jewellery designed with the detail of fine craftsmanship, for festivals, weddings, and the quiet grace of everyday.</p>
+ <a href="#shop" class="btn">Shop New Arrivals</a>
+ </div>
+ </div>
+</section>
+
+<!-- FEATURED COLLECTIONS -->
+<section class="blk" id="collections">
+ <div class="wrap">
+ <div class="sec-head">
+ <span class="eyebrow">Curated For You</span>
+ <h2>Featured Collections</h2>
+ </div>
+ <div class="feat-grid">
+ <a href="kriza-product.html" class="feat-card"><div class="g g1"></div><div class="lbl"><span>For the Bride</span><h3>Bridal</h3></div></a>
+ <a href="kriza-product.html" class="feat-card"><div class="g g2"></div><div class="lbl"><span>Light up the season</span><h3>Festival</h3></div></a>
+ <a href="kriza-product.html" class="feat-card"><div class="g g3"></div><div class="lbl"><span>Timeless silver tones</span><h3>Oxidized</h3></div></a>
+ <a href="kriza-product.html" class="feat-card"><div class="g g4"></div><div class="lbl"><span>Day to night</span><h3>Everyday</h3></div></a>
+ </div>
+ </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="blk" id="shop" style="background:#fff">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Loved Most</span><h2>Best Sellers</h2><p>The pieces our customers keep coming back for.</p></div>
+ <div class="prod-grid" id="bestGrid"></div>
+ </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="blk">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Just In</span><h2>New Arrivals</h2></div>
+ <div class="prod-grid" id="newGrid"></div>
+ </div>
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section class="blk" style="background:#fff">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Find Your Style</span><h2>Shop by Category</h2></div>
+ <div class="cat-row">
+ <a href="kriza-product.html" class="cat"><div class="circ"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M12 10v6m0 0a3 3 0 1 0 0 .01"/></svg></div><span>Earrings</span></a>
+ <a href="kriza-product.html" class="cat"><div class="circ"><svg viewBox="0 0 24 24"><path d="M5 5c2 7 5 10 7 10s5-3 7-10"/><circle cx="12" cy="17" r="2.4"/></svg></div><span>Necklaces</span></a>
+ <a href="kriza-product.html" class="cat"><div class="circ"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg></div><span>Bangles</span></a>
+ <a href="kriza-product.html" class="cat"><div class="circ"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M9 7l3-4 3 4"/></svg></div><span>Rings</span></a>
+ <a href="kriza-product.html" class="cat"><div class="circ"><svg viewBox="0 0 24 24"><path d="M4 8c4 8 12 8 16 0"/><circle cx="12" cy="15" r="2"/></svg></div><span>Anklets</span></a>
+ </div>
+ </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="blk why">
+ <div class="wrap">
+ <div class="why-grid">
+ <div class="why-item"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 .5-4 3.5 1.3 5L12 19l-4.3 3 1.3-5-4-3.5 5-.5z"/></svg><h4>Handcrafted with Care</h4><p>Every piece checked by hand before it ships to you.</p></div>
+ <div class="why-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h4>Nickel-Free & Kind</h4><p>Hypoallergenic-tested, gentle on sensitive skin.</p></div>
+ <div class="why-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 7h9a3 3 0 0 1 0 6H7m0 0h10"/></svg><h4>Affordable Luxury</h4><p>Designed to look fine, priced to wear often.</p></div>
+ <div class="why-item"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="1"/><path d="M16 10h4l2 3v4h-6z"/><circle cx="6" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg><h4>COD Available</h4><p>Pay on delivery, across India, easy 7-day returns.</p></div>
+ </div>
+ </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="blk">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">In Their Words</span><h2>Loved by Our Customers</h2></div>
+ <div class="rev-grid">
+ <div class="rev"><div class="stars">★★★★★</div><p>Wore the jhumkas to my sister's wedding and three people asked where they were from. They look so much richer than the price.</p><div class="who">Ananya R. <span>· Ahmedabad</span></div></div>
+ <div class="rev"><div class="stars">★★★★★</div><p>I have very sensitive ears and these didn't irritate them at all. Finally a brand I can trust for daily wear.</p><div class="who">Meera K. <span>· Pune</span></div></div>
+ <div class="rev"><div class="stars">★★★★★</div><p>The packaging felt like a gift. You can tell someone actually cares about each order. Will order again for Diwali.</p><div class="who">Sneha T. <span>· Jaipur</span></div></div>
+ </div>
+ </div>
+</section>
+
+<!-- CRAFTSMANSHIP -->
+<section class="blk" style="background:#fff" id="about">
+ <div class="wrap craft">
+ <div class="craft-art"><div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+ <div>
+ <span class="eyebrow">The Hands Behind Every Piece</span>
+ <h2>Made slowly, the way it should be</h2>
+ <p>Kriza began with a simple belief, that beautiful jewellery shouldn't be reserved for special occasions or special budgets.</p>
+ <p>Every piece is shaped, set, and checked by hand, with the same attention to detail you'd expect from fine jewellery. Made to be worn often, not saved for someday.</p>
+ <a href="kriza-about.html" class="btn btn-ghost">Read Our Story</a>
+ </div>
+ </div>
+</section>
+
+<!-- FESTIVAL BANNER -->
+<section class="blk"><div class="wrap"><div class="fest">
+ <span class="eyebrow">Limited Edit</span>
+ <h2>The Festive Collection is Here</h2>
+ <a href="#shop" class="btn">Explore the Edit</a>
+</div></div></section>
+
+<!-- INSTAGRAM -->
+<section class="blk" style="background:#fff">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">@kriza.jewellery</span><h2>Follow the Sparkle</h2></div>
+ <div class="ig-grid" id="igGrid"></div>
+ </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="blk"><div class="wrap"><div class="news">
+ <span class="eyebrow">Join the List</span>
+ <h2>Get 10% Off Your First Order</h2>
+ <p>Early access to new drops, festival edits, and members-only offers.</p>
+ <form class="news-form newsletter-form" novalidate style="display:flex;max-width:440px;margin:0 auto;gap:10px">
+ <input type="email" placeholder="Your email address" required aria-label="Email address" style="flex:1;padding:14px 18px;border:1px solid var(--rose);background:var(--ivory);font-family:var(--sans);font-size:14px;border-radius:2px;outline:none">
+ <button class="btn" type="submit">Subscribe</button>
+ </form>
+</div></div></section>
+
+<!-- FAQ -->
+<section class="blk" style="background:#fff" id="contact">
+ <div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Good to Know</span><h2>Questions, Answered</h2></div>
+ <div class="faq-wrap">
+ <div class="faq"><button class="faq-q">How long will delivery take?<span class="ic">+</span></button><div class="faq-a"><p>Orders are dispatched within 1–2 working days and typically arrive in 4–7 days across India. You'll get a tracking link by SMS and email as soon as it ships.</p></div></div>
+ <div class="faq"><button class="faq-q">Is Cash on Delivery available?<span class="ic">+</span></button><div class="faq-a"><p>Yes, COD is available on orders up to ₹2,000. For higher-value pieces we ask for a small advance to confirm, the rest is payable on delivery.</p></div></div>
+ <div class="faq"><button class="faq-q">Will it tarnish or irritate my skin?<span class="ic">+</span></button><div class="faq-a"><p>Our pieces are nickel-free and anti-tarnish coated. Keep them away from water and perfume, store in the pouch provided, and they'll stay beautiful for a long time.</p></div></div>
+ <div class="faq"><button class="faq-q">What is your return policy?<span class="ic">+</span></button><div class="faq-a"><p>Easy 7-day returns on unused items in original packaging. For any damage claim, just share an unboxing video and we'll sort it out right away.</p></div></div>
+ </div>
+ </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="wrap">
+ <div class="foot-trust">
+ <div><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Secure Payments</div>
+ <div><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="10" rx="1"/><path d="M16 10h4l2 3v4h-6z"/></svg>Cash on Delivery</div>
+ <div><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>Easy 7-Day Returns</div>
+ </div>
+ <div class="foot-main">
+ <div class="foot-about">
+ <a href="kriza-home.html" class="logo">Kriza<span>Handmade Jewellery</span></a>
+ <p>Handcrafted & imitation jewellery, made to be lived in, from festival mornings to ordinary Tuesdays.</p>
+ <div class="foot-social">
+ <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+ <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+ <svg viewBox="0 0 24 24"><path d="M21 5.5c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.8.5-1.6.8-2.5 1a3.6 3.6 0 0 0-6.1 3.3A10 10 0 0 1 4.5 4.5a3.6 3.6 0 0 0 1.1 4.8c-.6 0-1.1-.2-1.6-.4a3.6 3.6 0 0 0 2.9 3.5c-.5.2-1.1.2-1.6.1a3.6 3.6 0 0 0 3.4 2.5A7.2 7.2 0 0 1 3 16.7a10 10 0 0 0 15.4-8.9c.7-.5 1.3-1.2 1.8-1.9z"/></svg>
+ </div>
+ </div>
+ <div class="foot-col"><h5>Shop</h5><a href="kriza-shop.html">Earrings</a><a href="kriza-shop.html">Necklace Sets</a><a href="kriza-shop.html">Bangles</a><a href="kriza-shop.html">New Arrivals</a><a href="kriza-shop.html">Best Sellers</a></div>
+ <div class="foot-col"><h5>Help</h5><a href="kriza-contact.html">Shipping & Delivery</a><a href="kriza-contact.html">Returns & Refunds</a><a href="kriza-contact.html">Track Order</a><a href="kriza-contact.html">FAQs</a></div>
+ <div class="foot-col"><h5>Company</h5><a href="kriza-about.html">About Us</a><a href="kriza-about.html">Our Story</a><a href="kriza-contact.html">Contact</a><a href="kriza-contact.html">Privacy Policy</a></div>
+ </div>
+ <div class="foot-bottom">© 2026 Kriza Handmade & Imitation Jewellery · Made with care in Ahmedabad, India</div>
+ </div>
+</footer>
+
+<script src="assets/kriza-common.js"></script>
+<script>
+const pImgs=[KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4,KRIZA_IMAGES.product,KRIZA_IMAGES.product2,KRIZA_IMAGES.product3,KRIZA_IMAGES.product4];
+const jewel='';
+const best=[['Meenakari Jhumka Earrings','₹899','₹1,299','Bestseller'],['Kundan Choker Set','₹1,799','₹2,499',''],['Oxidized Silver Bangles','₹649','₹949','Bestseller'],['Pearl Drop Necklace','₹1,199','₹1,699','']];
+const arr=[['Rose Gold Stud Set','₹549','₹799','New'],['Temple Coin Necklace','₹1,499','','New'],['Adjustable Floral Ring','₹399','₹599',''],['Beaded Silver Anklet','₹499','₹749','New']];
+function card(p,i){return `<a href="kriza-product.html" class="pcard"><div class="img">${p[3]?`<span class="tag">${p[3]}</span>`:''}<img src="${pImgs[i]}" alt="${p[0]}" loading="lazy" width="400" height="400"></div><h4>${p[0]}</h4><div class="price"><b>${p[1]}</b>${p[2]?`<s>${p[2]}</s>`:''}</div></a>`}
+document.getElementById('bestGrid').innerHTML=best.map((p,i)=>card(p,i)).join('');
+document.getElementById('newGrid').innerHTML=arr.map((p,i)=>card(p,i+4)).join('');
+document.getElementById('igGrid').innerHTML=Array(6).fill(0).map((_,i)=>`<a href="https://instagram.com/kriza.jewellery" class="ig" target="_blank" rel="noopener"><img src="${KRIZA_IMAGES.ig}" alt="Kriza Instagram ${i+1}" loading="lazy" width="200" height="200"></a>`).join('');
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{
+ const f=b.parentElement,a=f.querySelector('.faq-a'),open=f.classList.contains('open');
+ document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null});
+ if(!open){f.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+}));
+</script>
+</body>
+</html>
